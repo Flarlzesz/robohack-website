@@ -1,0 +1,8 @@
+# Secrets and per-machine settings: never commit
+config/local.php
+*.env
+.env*
+
+# Junk
+.DS_Store
+**/__pycache__/
