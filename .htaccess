@@ -1,0 +1,9 @@
+Options -Indexes
+RewriteEngine On
+
+# Never serve source files directly (views, controllers, config)
+RewriteRule ^(app|config|database|docs)(/|$) - [F,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
