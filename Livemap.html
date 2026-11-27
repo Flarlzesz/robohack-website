@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=1280, initial-scale=1.0" name="viewport"/>
+<title>Live Map - Sidewalk Hazard Monitor</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            hazard: {
+              dry: '#6B7280',
+              wet: '#2563EB',
+              salted: '#0F9D8A',
+              ice: '#38BDF8',
+              snow: '#7C5CFF'
+            },
+            status: {
+              ok: '#10B981',
+              warn: '#F59E0B',
+              fault: '#EF4444'
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Custom reset and precise geometry */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F4F6F8;
+      color: #0F172A;
+      overflow: hidden;
+      width: 1280px;
+      height: 1024px;
+      position: relative;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="flex flex-col select-none antialiased">
+<!-- TOP BAR (56px, fixed) -->
+<header class="h-[56px] w-[1280px] bg-white border-b border-[#E1E5EA] px-4 flex items-center justify-between z-30 shrink-0">
+<div class="flex items-center gap-6"><div class="flex items-center gap-2.5"><div class="w-7 h-7 rounded bg-[#0F172A] flex items-center justify-center text-white font-bold text-sm shadow-sm"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="12" rx="2" width="16" x="4" y="8"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path><path d="M12 5v3"></path></svg></div><span class="font-semibold text-[15px] tracking-tight text-[#0F172A]">Sidewalk Hazard Monitor</span></div><button class="flex items-center gap-2 px-3 py-1.5 bg-[#F4F6F8] hover:bg-[#EFF2F5] border border-[#E1E5EA] rounded-md font-mono text-xs text-[#1E293B] cursor-pointer transition"><svg class="w-3.5 h-3.5 text-[#64748B]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v1a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9"></path><path d="M12 12v3"></path></svg><span>Session 14 · Riga test route</span><svg class="w-3.5 h-3.5 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button></div>
+<!-- Right Controls -->
+<div class="flex items-center gap-4">
+<!-- Link OK Chip -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-[12px] font-medium">
+<span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+<span>Link OK</span>
+</div>
+<!-- Light / Dark Toggle -->
+<button class="w-8 h-8 rounded-md flex items-center justify-center text-[#64748B] hover:text-[#1E293B] hover:bg-[#F1F5F9] transition" title="Toggle theme">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+</button>
+<!-- User Avatar -->
+<div class="w-8 h-8 rounded-full bg-[#0F172A] text-white flex items-center justify-center font-medium text-xs ring-2 ring-[#E2E8F0] cursor-pointer">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+</div>
+</header>
+<!-- MAIN BODY: SIDEBAR + FULL BLEED MAP AREA -->
+<div class="flex-1 flex overflow-hidden relative">
+<!-- LEFT SIDEBAR (240px, fixed) -->
+<aside class="w-[240px] h-full bg-white border-r border-[#E1E5EA] flex flex-col justify-between py-4 z-20 shrink-0"><div class="flex flex-col space-y-6"><div class="flex flex-col"><div class="px-4 mb-1.5 text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase">Monitor</div><nav class="flex flex-col"><a class="flex items-center gap-3 px-4 py-2 text-[13px] font-medium text-[#475569] hover:bg-[#F8FAFC] transition border-l-[3px] border-transparent" href="#"><svg class="w-4 h-4 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="7" width="7" x="3" y="3"></rect><rect height="7" width="7" x="14" y="3"></rect><rect height="7" width="7" x="14" y="14"></rect><rect height="7" width="7" x="3" y="14"></rect></svg><span>Overview</span></a><a class="flex items-center gap-3 px-4 py-2 text-[13px] font-semibold bg-[#EFF6FF] text-[#2563EB] border-l-[3px] border-[#2563EB] transition" href="#"><svg class="w-4 h-4 text-[#2563EB]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" x2="9" y1="3" y2="18"></line><line x1="15" x2="15" y1="6" y2="21"></line></svg><span>Live Map</span></a><a class="flex items-center gap-3 px-4 py-2 text-[13px] font-medium text-[#475569] hover:bg-[#F8FAFC] transition border-l-[3px] border-transparent" href="#"><svg class="w-4 h-4 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"></path><rect height="12" rx="2" width="14" x="2" y="6"></rect></svg><span>Camera</span></a></nav></div><div class="flex flex-col"><div class="px-4 mb-1.5 text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase">Analyse</div><nav class="flex flex-col"><a class="flex items-center gap-3 px-4 py-2 text-[13px] font-medium text-[#475569] hover:bg-[#F8FAFC] transition border-l-[3px] border-transparent" href="#"><svg class="w-4 h-4 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg><span>Sensors</span></a><a class="flex items-center gap-3 px-4 py-2 text-[13px] font-medium text-[#475569] hover:bg-[#F8FAFC] transition border-l-[3px] border-transparent" href="#"><svg class="w-4 h-4 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>Records</span></a><a class="flex items-center gap-3 px-4 py-2 text-[13px] font-medium text-[#475569] hover:bg-[#F8FAFC] transition border-l-[3px] border-transparent" href="#"><svg class="w-4 h-4 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg><span>Sessions</span></a></nav></div><div class="flex flex-col"><div class="px-4 mb-1.5 text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase">System</div><nav class="flex flex-col"><a class="flex items-center gap-3 px-4 py-2 text-[13px] font-medium text-[#475569] hover:bg-[#F8FAFC] transition border-l-[3px] border-transparent" href="#"><svg class="w-4 h-4 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span>Device Health</span></a><a class="flex items-center gap-3 px-4 py-2 text-[13px] font-medium text-[#475569] hover:bg-[#F8FAFC] transition border-l-[3px] border-transparent" href="#"><svg class="w-4 h-4 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path></svg><span>Test Bench</span></a><a class="flex items-center gap-3 px-4 py-2 text-[13px] font-medium text-[#475569] hover:bg-[#F8FAFC] transition border-l-[3px] border-transparent" href="#"><svg class="w-4 h-4 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg><span>Settings</span></a><a class="flex items-center gap-3 px-4 py-2 text-[13px] font-medium text-[#475569] hover:bg-[#F8FAFC] transition border-l-[3px] border-transparent" href="#"><svg class="w-4 h-4 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" x2="12.01" y1="17" y2="17"></line></svg><span>Help &amp; Docs</span></a></nav></div></div></aside>
+<!-- MAP CONTAINER: FULL-BLEED EMPTY RECTANGLE (#E9ECEF) WITH FLOATING OVERLAYS -->
+<!-- Edge to edge, no padding, no border, blank space reserved for real map -->
+<main class="flex-1 h-full relative overflow-hidden bg-[#E9ECEF]">
+<!-- 2. POSITION CHIP (top-center, small pill in monospace) -->
+<div class="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-1.5 bg-white border border-[#E1E5EA] rounded-full shadow-sm text-xs text-[#1E293B]">
+<span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+<span class="font-mono font-medium tracking-tight">56.9465° N, 24.1057° E</span>
+<span class="text-[#94A3B8]">·</span>
+<span class="text-[#475569] font-medium">GPS fix</span>
+</div>
+<!-- 1. LAYERS PANEL (top-left, 16px from edges, 280px wide, white, 8px radius, 1px border, soft shadow) -->
+<div class="absolute top-4 left-4 z-20 w-[280px] bg-white border border-[#E1E5EA] rounded-lg shadow-sm p-4 flex flex-col gap-3.5 transition-all duration-300" id="layers-panel">
+<!-- Header with title and collapse chevron -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+<h3 class="text-[14px] font-semibold text-[#0F172A]">Layers</h3>
+</div>
+<button aria-expanded="true" class="w-6 h-6 rounded flex items-center justify-center text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-transform duration-200 cursor-pointer" id="layers-collapse-btn" title="Collapse layers">
+<svg class="w-4 h-4 transition-transform duration-200" fill="none" id="layers-chevron-icon" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="m18 15-6-6-6 6"></path></svg>
+</button>
+</div>
+<!-- Collapsible Panel Body -->
+<div class="flex flex-col gap-3.5 overflow-hidden transition-all duration-200 ease-in-out" id="layers-content">
+<!-- Three toggle rows -->
+<div class="space-y-2.5 pt-0.5">
+<!-- Route toggle -->
+<div class="flex items-center justify-between py-0.5 text-[13px] text-[#334155] cursor-pointer group" onclick="toggleSwitch('toggle-route')">
+<span class="font-medium group-hover:text-[#0F172A] transition-colors">Route</span>
+<button aria-checked="true" class="w-8 h-4.5 bg-[#2563EB] rounded-full relative cursor-pointer flex items-center px-0.5 shadow-inner transition-colors duration-200 ease-in-out focus:outline-none" data-active="true" id="toggle-route" role="switch">
+<span class="w-3.5 h-3.5 bg-white rounded-full shadow-sm transform translate-x-3.5 transition-transform duration-200 ease-in-out pointer-events-none"></span>
+</button>
+</div>
+<!-- Hazard segments toggle -->
+<div class="flex items-center justify-between py-0.5 text-[13px] text-[#334155] cursor-pointer group" onclick="toggleSwitch('toggle-hazards')">
+<span class="font-medium group-hover:text-[#0F172A] transition-colors">Hazard segments</span>
+<button aria-checked="true" class="w-8 h-4.5 bg-[#2563EB] rounded-full relative cursor-pointer flex items-center px-0.5 shadow-inner transition-colors duration-200 ease-in-out focus:outline-none" data-active="true" id="toggle-hazards" role="switch">
+<span class="w-3.5 h-3.5 bg-white rounded-full shadow-sm transform translate-x-3.5 transition-transform duration-200 ease-in-out pointer-events-none"></span>
+</button>
+</div>
+<!-- GNSS dropouts toggle -->
+<div class="flex items-center justify-between py-0.5 text-[13px] text-[#334155] cursor-pointer group" onclick="toggleSwitch('toggle-gnss')">
+<span class="font-medium group-hover:text-[#0F172A] transition-colors">GNSS dropouts</span>
+<button aria-checked="false" class="w-8 h-4.5 bg-[#CBD5E1] rounded-full relative cursor-pointer flex items-center px-0.5 shadow-inner transition-colors duration-200 ease-in-out focus:outline-none" data-active="false" id="toggle-gnss" role="switch">
+<span class="w-3.5 h-3.5 bg-white rounded-full shadow-sm transform translate-x-0 transition-transform duration-200 ease-in-out pointer-events-none"></span>
+</button>
+</div>
+</div>
+<!-- Divider -->
+<hr class="border-[#E1E5EA]"/>
+<!-- Surfaces Heading & Checkboxes -->
+<div class="space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-semibold text-[#94A3B8] uppercase tracking-wider block">Surfaces</span>
+<button class="text-[11px] font-medium text-[#2563EB] hover:text-[#1D4ED8] transition cursor-pointer" id="toggle-all-surfaces-btn" onclick="toggleAllSurfaces()" type="button">Clear All</button>
+</div>
+<div class="space-y-2">
+<!-- Dry -->
+<label class="surface-row flex items-center justify-between cursor-pointer text-[12.5px] text-[#334155] hover:text-[#0F172A] select-none py-0.5 px-1 rounded hover:bg-[#F8FAFC] transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#6B7280]"></span>
+<svg class="w-3.5 h-3.5 text-[#6B7280]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.22" x2="5.64" y1="4.22" y2="5.64"></line><line x1="18.36" x2="19.78" y1="18.36" y2="19.78"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.22" x2="5.64" y1="19.78" y2="18.36"></line><line x1="18.36" x2="19.78" y1="5.64" y2="4.22"></line></svg>
+<span class="font-medium">Dry</span>
+</div>
+<input checked="" class="surface-checkbox w-4 h-4 rounded border-[#CBD5E1] text-[#2563EB] focus:ring-0 accent-[#2563EB] cursor-pointer transition-transform active:scale-95" type="checkbox"/>
+</label>
+<!-- Wet -->
+<label class="surface-row flex items-center justify-between cursor-pointer text-[12.5px] text-[#334155] hover:text-[#0F172A] select-none py-0.5 px-1 rounded hover:bg-[#F8FAFC] transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span>
+<svg class="w-3.5 h-3.5 text-[#2563EB]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+<span class="font-medium">Wet</span>
+</div>
+<input checked="" class="surface-checkbox w-4 h-4 rounded border-[#CBD5E1] text-[#2563EB] focus:ring-0 accent-[#2563EB] cursor-pointer transition-transform active:scale-95" type="checkbox"/>
+</label>
+<!-- Salted -->
+<label class="surface-row flex items-center justify-between cursor-pointer text-[12.5px] text-[#334155] hover:text-[#0F172A] select-none py-0.5 px-1 rounded hover:bg-[#F8FAFC] transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#0F9D8A]"></span>
+<svg class="w-3.5 h-3.5 text-[#0F9D8A]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="8" fill="currentColor" r="1.5"></circle><circle cx="16" cy="8" fill="currentColor" r="1.5"></circle><circle cx="12" cy="12" fill="currentColor" r="1.5"></circle><circle cx="8" cy="16" fill="currentColor" r="1.5"></circle><circle cx="16" cy="16" fill="currentColor" r="1.5"></circle></svg>
+<span class="font-medium">Salted</span>
+</div>
+<input checked="" class="surface-checkbox w-4 h-4 rounded border-[#CBD5E1] text-[#2563EB] focus:ring-0 accent-[#2563EB] cursor-pointer transition-transform active:scale-95" type="checkbox"/>
+</label>
+<!-- Ice -->
+<label class="surface-row flex items-center justify-between cursor-pointer text-[12.5px] text-[#334155] hover:text-[#0F172A] select-none py-0.5 px-1 rounded hover:bg-[#F8FAFC] transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>
+<svg class="w-3.5 h-3.5 text-[#38BDF8]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polygon points="12 2 15 8 22 12 15 16 12 22 9 16 2 12 9 8 12 2"></polygon></svg>
+<span class="font-medium">Ice</span>
+</div>
+<input checked="" class="surface-checkbox w-4 h-4 rounded border-[#CBD5E1] text-[#2563EB] focus:ring-0 accent-[#2563EB] cursor-pointer transition-transform active:scale-95" type="checkbox"/>
+</label>
+<!-- Snow -->
+<label class="surface-row flex items-center justify-between cursor-pointer text-[12.5px] text-[#334155] hover:text-[#0F172A] select-none py-0.5 px-1 rounded hover:bg-[#F8FAFC] transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#7C5CFF]"></span>
+<svg class="w-3.5 h-3.5 text-[#7C5CFF]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="12" x2="12" y1="2" y2="22"></line><line x1="4.93" x2="19.07" y1="4.93" y2="19.07"></line><line x1="2" x2="22" y1="12" y2="12"></line><line x1="4.93" x2="19.07" y1="19.07" y2="4.93"></line></svg>
+<span class="font-medium">Snow</span>
+</div>
+<input checked="" class="surface-checkbox w-4 h-4 rounded border-[#CBD5E1] text-[#2563EB] focus:ring-0 accent-[#2563EB] cursor-pointer transition-transform active:scale-95" type="checkbox"/>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. DETAIL PANEL (top-right, 320px wide, placed 72px from right edge so map controls fit next to it) -->
+<div class="absolute top-4 right-[72px] z-20 w-[320px] bg-white border border-[#E1E5EA] rounded-lg shadow-sm p-4 flex flex-col">
+<!-- Header: Hazard badge + Close button -->
+<div class="flex items-center justify-between pb-3 border-b border-[#E1E5EA]">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-[#E6F6F4] text-[#0F9D8A] font-semibold text-xs flex items-center gap-1.5 border border-[#B2E7DF]">
+<svg class="w-3.5 h-3.5 text-[#0F9D8A]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="8" fill="currentColor" r="1.5"></circle><circle cx="16" cy="8" fill="currentColor" r="1.5"></circle><circle cx="12" cy="12" fill="currentColor" r="1.5"></circle><circle cx="8" cy="16" fill="currentColor" r="1.5"></circle><circle cx="16" cy="16" fill="currentColor" r="1.5"></circle></svg>
+<span>Salted</span>
+</span>
+<span class="text-xs text-[#64748B] font-medium">Selected point</span>
+</div>
+<button class="w-6 h-6 rounded flex items-center justify-center text-[#94A3B8] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition" title="Close detail">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+</button>
+</div>
+<!-- Telemetry Data Rows (even 12px vertical spacing) -->
+<div class="py-3 flex flex-col gap-[12px] text-[12.5px]">
+<div class="flex items-center justify-between">
+<span class="text-[#64748B]">Time</span>
+<span class="font-mono font-medium text-[#0F172A]">14:32:08</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#64748B]">Position</span>
+<span class="font-mono font-medium text-[#0F172A]">56.9465° N, 24.1057° E</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#64748B]">Impedance</span>
+<span class="font-mono font-medium text-[#0F172A]">0.412 V</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#64748B]">Reflectance ratio</span>
+<span class="font-mono font-medium text-[#0F172A]">1.52</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#64748B]">Temperature</span>
+<span class="font-mono font-medium text-[#0F172A]">-2.35 °C</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#64748B]">Acceleration</span>
+<span class="font-mono font-medium text-[#0F172A]">z 1.00 g</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#64748B]">Slip</span>
+<span class="font-mono font-medium text-[#10B981] flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+              None
+            </span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#64748B]">Record</span>
+<span class="font-mono font-medium text-[#0F172A]">seq 1042</span>
+</div>
+</div>
+<!-- 16:9 Camera Thumbnail matching Overview Camera Card -->
+<div class="pt-2 border-t border-[#E1E5EA] flex flex-col gap-1.5">
+<div class="w-full aspect-video rounded overflow-hidden bg-[#1E293B] relative border border-[#CBD5E1]">
+<img alt="Camera view wet sidewalk" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-RA-QEJcY1Gh1kncVVJWBbs8cM-5EvfVbKHfuxWKnmfToSKQev6WPqkASYVXq83CTiq46k21N6UYoiF0w9g-PMmg1uu0ObpkpCck8WG8dLf0y_TKqVi0an46UMkD45dhCRxNFoK9pPpf_9KKb6dZ9CBKfIBgHuBRpYmWzMvRzXYSK51fGFQKpWV_ZXs-vYuGyy6OQddWAZ4laeKJ5Z4vk3c-B2qFBx7Y4Csi13Q"/>
+<!-- HUD timestamp badges -->
+<div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/70 text-white font-mono text-[10px]">14:32:08.412</div>
+<div class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-white font-mono text-[10px]">frame 5208</div>
+</div>
+<div class="text-[11px] font-mono text-[#64748B]">Nearest frame +23 ms</div>
+</div>
+</div>
+<!-- 4. MAP CONTROLS (top-right, 16px from edge: vertical stack of four 44px square icon buttons in one white rounded container) -->
+<div class="absolute top-4 right-4 z-20 w-[44px] bg-white border border-[#E1E5EA] rounded-lg shadow-sm flex flex-col overflow-hidden divide-y divide-[#E1E5EA]">
+<!-- Zoom in -->
+<button class="w-[44px] h-[44px] flex items-center justify-center text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition" title="Zoom in">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="12" x2="12" y1="5" y2="19"></line><line x1="5" x2="19" y1="12" y2="12"></line></svg>
+</button>
+<!-- Zoom out -->
+<button class="w-[44px] h-[44px] flex items-center justify-center text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition" title="Zoom out">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"></line></svg>
+</button>
+<!-- Recenter on position -->
+<button class="w-[44px] h-[44px] flex items-center justify-center text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition" title="Recenter on current position">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+</button>
+<!-- Fullscreen -->
+<button class="w-[44px] h-[44px] flex items-center justify-center text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition" title="Fullscreen map">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+</button>
+</div>
+<!-- 5. LEGEND (bottom-left, 16px above timeline panel: five small chips in a row) -->
+<!-- Timeline panel is 96px tall + 16px bottom = top edge at bottom-112px; 16px above is bottom-[128px] -->
+<div class="absolute bottom-[128px] left-4 z-20 flex items-center gap-2 px-3 py-1.5 bg-white border border-[#E1E5EA] rounded-lg shadow-sm">
+<div class="flex items-center gap-1.5 text-xs text-[#334155]">
+<span class="w-2.5 h-2.5 rounded-full bg-[#6B7280]"></span>
+<span class="font-medium">Dry</span>
+</div>
+<span class="text-[#E2E8F0]">|</span>
+<div class="flex items-center gap-1.5 text-xs text-[#334155]">
+<span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span>
+<span class="font-medium">Wet</span>
+</div>
+<span class="text-[#E2E8F0]">|</span>
+<div class="flex items-center gap-1.5 text-xs text-[#334155]">
+<span class="w-2.5 h-2.5 rounded-full bg-[#0F9D8A]"></span>
+<span class="font-medium">Salted</span>
+</div>
+<span class="text-[#E2E8F0]">|</span>
+<div class="flex items-center gap-1.5 text-xs text-[#334155]">
+<span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>
+<span class="font-medium">Ice</span>
+</div>
+<span class="text-[#E2E8F0]">|</span>
+<div class="flex items-center gap-1.5 text-xs text-[#334155]">
+<span class="w-2.5 h-2.5 rounded-full bg-[#7C5CFF]"></span>
+<span class="font-medium">Snow</span>
+</div>
+</div>
+<!-- 6. TIMELINE PANEL (bottom, full width minus 16px margins, 96px tall, white, 8px radius, 1px border, soft shadow) -->
+<div class="absolute bottom-4 left-4 right-4 z-20 h-[96px] bg-white border border-[#E1E5EA] rounded-lg shadow-sm px-4 py-2.5 flex flex-col justify-between">
+<!-- Top row: current time "14:32:08" on left, green "Live" chip on right -->
+<div class="flex items-center justify-between"><div class="flex items-center gap-2.5"><span class="text-xs font-semibold text-[#64748B] uppercase tracking-wider">Surface timeline</span><span class="font-mono text-xs font-bold text-[#0F172A]">14:32:08</span><div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-[11px] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span><span>Live</span></div></div><div></div></div>
+<!-- Scrubber Area: 24px bar with colored segments + right handle + tooltip -->
+<div class="relative w-full pt-3">
+<!-- Tooltip above handle -->
+<div class="absolute right-0 top-[-6px] -translate-x-1/2 px-1.5 py-0.5 rounded bg-[#0F172A] text-white font-mono text-[10px] font-medium shadow pointer-events-none z-10">
+            14:32:08
+          </div>
+<!-- 24px bar with rounded ends, split: Dry, Wet, Ice, Snow, Salted (Salted is last before handle) -->
+<div class="w-full h-[24px] rounded-full overflow-hidden flex shadow-inner relative">
+<!-- Dry (approx 40%) -->
+<div class="h-full bg-[#6B7280]" style="width: 38%;" title="Dry"></div>
+<!-- Wet (approx 22%) -->
+<div class="h-full bg-[#2563EB]" style="width: 22%;" title="Wet"></div>
+<!-- Ice (approx 12%) -->
+<div class="h-full bg-[#38BDF8]" style="width: 12%;" title="Ice"></div>
+<!-- Snow (approx 10%) -->
+<div class="h-full bg-[#7C5CFF]" style="width: 10%;" title="Snow"></div>
+<!-- Salted (approx 18%, last segment before handle) -->
+<div class="h-full bg-[#0F9D8A]" style="width: 18%;" title="Salted"></div>
+<!-- Circular handle at the right end of the bar -->
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white border-2 border-[#0F172A] shadow-md flex items-center justify-center cursor-ew-resize">
+<div class="w-2 h-2 rounded-full bg-[#0F9D8A]"></div>
+</div>
+</div>
+<!-- Time axis with tick labels every 30s under the bar -->
+<div class="w-full flex justify-between text-[10px] font-mono text-[#94A3B8] pt-1 px-1">
+<span>-04:00</span>
+<span>-03:30</span>
+<span>-03:00</span>
+<span>-02:30</span>
+<span>-02:00</span>
+<span>-01:30</span>
+<span>-01:00</span>
+<span>-00:30</span>
+<span class="font-bold text-[#0F172A]">Now</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- FOOTER BAR (32px, fixed, small monospace text) -->
+<footer class="h-[32px] w-[1280px] bg-white border-t border-[#E1E5EA] px-4 flex items-center justify-between text-[11px] font-mono text-[#64748B] z-30 shrink-0">
+<div class="flex items-center gap-4">
+<span>schema rh26 v1</span>
+<span>·</span>
+<span>115200 baud</span>
+<span>·</span>
+<span>5 Hz</span>
+<span>·</span>
+<span>last seq 1042</span>
+<span>·</span>
+<span>camera latency 28 ms</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+<span class="text-[#0F172A] font-semibold">CONSOLE ACTIVE</span>
+</div>
+</footer>
+<!-- Interactive Behaviors for Layers Panel -->
+<script>
+  function toggleSwitch(id, event) {
+    if (event) event.stopPropagation();
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    const isCurrentlyActive = btn.getAttribute('data-active') === 'true';
+    const newState = !isCurrentlyActive;
+    
+    btn.setAttribute('data-active', newState ? 'true' : 'false');
+    btn.setAttribute('aria-checked', newState ? 'true' : 'false');
+    
+    const knob = btn.querySelector('span');
+    if (newState) {
+      btn.classList.remove('bg-[#CBD5E1]');
+      btn.classList.add('bg-[#2563EB]');
+      knob.classList.remove('translate-x-0');
+      knob.classList.add('translate-x-3.5');
+    } else {
+      btn.classList.remove('bg-[#2563EB]');
+      btn.classList.add('bg-[#CBD5E1]');
+      knob.classList.remove('translate-x-3.5');
+      knob.classList.add('translate-x-0');
+    }
+  }
+
+  // Checkbox interactions
+  const surfaceCheckboxes = document.querySelectorAll('.surface-checkbox');
+  const toggleAllBtn = document.getElementById('toggle-all-surfaces-btn');
+
+  function updateSelectAllButtonState() {
+    const checkedCount = Array.from(surfaceCheckboxes).filter(cb => cb.checked).length;
+    if (checkedCount === 0) {
+      toggleAllBtn.textContent = 'Select All';
+    } else {
+      toggleAllBtn.textContent = 'Clear All';
+    }
+  }
+
+  surfaceCheckboxes.forEach(cb => {
+    cb.addEventListener('change', updateSelectAllButtonState);
+  });
+
+  function toggleAllSurfaces() {
+    const checkedCount = Array.from(surfaceCheckboxes).filter(cb => cb.checked).length;
+    const shouldCheck = checkedCount === 0;
+    surfaceCheckboxes.forEach(cb => {
+      cb.checked = shouldCheck;
+    });
+    updateSelectAllButtonState();
+  }
+
+  // Collapsible Layers Panel Behavior
+  const collapseBtn = document.getElementById('layers-collapse-btn');
+  const chevronIcon = document.getElementById('layers-chevron-icon');
+  const layersContent = document.getElementById('layers-content');
+  let isPanelCollapsed = false;
+
+  collapseBtn.addEventListener('click', () => {
+    isPanelCollapsed = !isPanelCollapsed;
+    collapseBtn.setAttribute('aria-expanded', isPanelCollapsed ? 'false' : 'true');
+    collapseBtn.title = isPanelCollapsed ? 'Expand layers' : 'Collapse layers';
+
+    if (isPanelCollapsed) {
+      chevronIcon.classList.add('rotate-180');
+      layersContent.style.maxHeight = '0px';
+      layersContent.style.opacity = '0';
+      layersContent.style.pointerEvents = 'none';
+      layersContent.classList.add('mt-0');
+    } else {
+      chevronIcon.classList.remove('rotate-180');
+      layersContent.style.maxHeight = '420px';
+      layersContent.style.opacity = '1';
+      layersContent.style.pointerEvents = 'auto';
+    }
+  });
+
+  // Set initial max-height for smooth transition
+  layersContent.style.maxHeight = '420px';
+  layersContent.style.opacity = '1';
+</script>
+</body></html>

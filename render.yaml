@@ -1,0 +1,15 @@
+# Render Blueprint: Render -> New -> Blueprint -> pick this repository.
+services:
+  - type: web
+    name: robohack
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /
+    envVars:
+      - key: SUPABASE_URL
+        value: https://wlgencggupxqtqmflydr.supabase.co
+      - key: SUPABASE_KEY        # publishable key (sb_publishable_...), entered in the Render dashboard
+        sync: false
+      - key: MAP_API_KEY         # optional
+        sync: false

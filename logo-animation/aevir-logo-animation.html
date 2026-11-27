@@ -1,0 +1,244 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Aevir Logo Animation</title>
+<style>
+  :root{
+    --bg-in:#132011; --bg-out:#040603;
+    --box-a:#2A3F1A; --box-b:#16240D;
+    --ink:#EEF0E2; --ink2:#D9DEC6; --accent:#CDE77F;
+    --grain:.07; --vig:.75; --pcol:205,231,127;
+  }
+  :root[data-theme="light"]{
+    --bg-in:#FBFAF5; --bg-out:#E6E4D9;
+    --box-a:#1E2F12; --box-b:#1E2F12;
+    --ink:#1E2F12; --ink2:#1E2F12; --accent:#7FA83A;
+    --grain:.04; --vig:.07; --pcol:30,47,18;
+  }
+  html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg-out)}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;
+    background:radial-gradient(ellipse 70% 75% at 50% 48%,var(--bg-in) 0%,var(--bg-out) 100%)}
+  #stage>*{position:absolute;inset:0}
+  #fx{width:1920px;height:1080px}
+  #grain{opacity:var(--grain);mix-blend-mode:overlay;background-size:256px 256px}
+  #vig{background:radial-gradient(ellipse 80% 80% at 50% 50%,transparent 55%,rgba(0,0,0,var(--vig)) 100%)}
+  #black{background:#000}
+  :root[data-theme="light"] #black{background:var(--bg-out)}
+</style></head>
+<body>
+<div id="stage">
+  <canvas id="fx" width="1920" height="1080"></canvas>
+  <svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <linearGradient id="boxg" x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0" stop-color="var(--box-a)" style="stop-color:var(--box-a)"/>
+        <stop offset="1" stop-color="var(--box-b)" style="stop-color:var(--box-b)"/>
+      </linearGradient>
+      <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" style="stop-color:var(--accent)" stop-opacity=".55"/>
+        <stop offset=".45" style="stop-color:var(--accent)" stop-opacity=".12"/>
+        <stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="0" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur id="glowb" stdDeviation="10"/></filter>
+      <filter id="tglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+      <filter id="mbI" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur id="mbIb" stdDeviation="0 0"/></filter>
+      <filter id="mbT" x="-10%" y="-5%" width="120%" height="110%"><feGaussianBlur id="mbTb" stdDeviation="0 0"/></filter>
+      <clipPath id="reveal" clipPathUnits="userSpaceOnUse"><rect id="revealR" x="0" y="-200" width="3000" height="1000"/></clipPath>
+      <clipPath id="stemclip" clipPathUnits="userSpaceOnUse"><rect id="stemR" x="160" y="455" width="80" height="0"/></clipPath>
+      <filter id="lblur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur id="lblurb" stdDeviation="0"/></filter>
+    </defs>
+    <g id="cam">
+      <g id="lock">
+        <circle id="halo1" cx="197" cy="259" r="420" fill="url(#halo)" opacity="0"/>
+        <!-- wordmark -->
+        <g clip-path="url(#reveal)">
+          <g id="textg" filter="url(#mbT)">
+            <g id="aevir" fill="var(--ink)" fill-rule="evenodd" style="fill:var(--ink)"><path d="M442.38,146.88 L442.38,275.62 L485.88,312.12 L587.12,312.12 L598.12,302.62 L598.62,310.88 L599.38,311.88 L641.88,311.38 L641.62,111.62 L600.12,111.38 L598.62,112.38 L598.88,117.88 L597.62,119.12 L586.62,111.38 L486.12,111.38 Z M487.38,166.38 L501.88,154.88 L578.38,154.88 L598.62,176.88 L598.12,250.38 L580.38,268.12 L500.62,267.62 L486.38,255.12 L486.38,167.88 Z"/><path d="M837.38,111.62 L727.12,111.62 L680.12,146.12 L680.12,276.62 L726.38,311.62 L836.88,312.12 L879.38,278.12 L878.12,275.38 L851.12,243.62 L821.12,268.12 L742.12,268.12 L724.12,254.38 L724.12,228.62 L725.62,227.38 L880.38,226.88 L880.38,146.88 Z M724.12,169.12 L742.12,154.88 L821.38,154.88 L836.12,167.12 L836.38,184.88 L835.62,185.62 L725.12,185.62 L724.12,184.62 Z"/><path d="M914.88,111.12 L914.88,225.62 L990.38,311.88 L1030.62,311.62 L1100.62,225.38 L1100.62,111.62 L1057.38,111.62 L1057.12,209.38 L1009.88,266.62 L1008.88,266.62 L960.62,210.88 L958.38,207.38 L958.12,111.38 Z"/><path d="M1139.62,111.12 L1139.12,311.62 L1176.38,312.12 L1177.12,311.38 L1177.12,112.12 L1176.62,111.12 Z M1139.38,44.12 L1139.38,88.12 L1177.38,88.38 L1177.88,44.38 Z"/><path d="M1339.12,111.12 L1281.12,111.12 L1264.12,126.62 L1263.12,125.88 L1262.62,111.12 L1219.88,111.38 L1220.12,312.12 L1263.12,311.62 L1263.62,167.38 L1279.88,154.88 L1324.12,154.88 L1348.88,173.12 L1349.88,173.12 L1374.12,139.38 L1374.38,138.12 Z"/></g>
+            <g id="tech" fill="var(--ink2)" fill-rule="evenodd" style="fill:var(--ink2)"><path d="M449.12,326.62 L448.88,362.38 L447.12,363.38 L432.88,363.38 L432.12,364.38 L432.12,378.88 L432.62,380.12 L447.62,380.12 L448.88,380.88 L448.88,441.12 L449.38,441.88 L464.88,442.12 L465.38,380.88 L466.38,380.12 L483.12,380.12 L483.12,363.62 L465.62,362.88 L465.38,326.88 Z"/><path d="M513.38,363.88 L496.38,376.88 L496.62,428.88 L514.38,441.88 L558.12,441.62 L573.88,429.12 L572.88,426.88 L563.38,415.62 L561.38,416.38 L551.38,424.88 L520.12,424.88 L513.38,419.12 L513.38,409.12 L514.12,408.38 L574.12,408.38 L574.38,377.12 L556.88,363.12 L515.12,363.12 Z M513.38,385.88 L520.88,380.12 L550.88,380.12 L557.12,385.12 L557.62,390.88 L556.62,392.12 L514.12,392.12 L513.38,391.38 Z"/><path d="M608.12,363.38 L589.88,377.12 L590.12,428.62 L608.38,441.88 L651.88,441.88 L668.38,428.12 L668.62,411.88 L667.62,411.12 L652.12,411.38 L651.62,419.38 L645.38,424.88 L614.12,424.88 L608.62,420.88 L606.88,417.88 L607.12,385.88 L614.62,380.12 L645.12,380.12 L651.38,385.12 L652.12,393.88 L668.12,393.88 L668.38,377.12 L651.88,363.38 Z"/><path d="M684.62,326.88 L684.88,441.62 L701.38,441.62 L701.88,389.12 L710.38,380.12 L733.88,380.12 L741.12,386.88 L741.12,441.38 L757.62,441.88 L757.88,376.88 L744.88,366.62 L738.88,363.12 L706.12,363.12 L701.88,366.12 L701.38,326.88 Z"/><path d="M773.88,363.38 L773.38,441.62 L790.38,441.38 L790.88,385.62 L798.12,380.12 L822.38,380.12 L828.38,384.62 L830.12,387.12 L830.12,441.62 L846.62,441.88 L846.88,376.88 L827.88,363.12 L798.12,363.12 L795.38,364.38 L791.38,368.38 L790.38,368.12 L789.88,363.38 Z"/><path d="M878.38,363.38 L861.38,375.88 L860.38,377.38 L860.62,428.62 L878.38,441.88 L919.62,441.62 L937.12,428.12 L936.88,376.62 L919.12,363.38 Z M878.62,384.62 L884.88,380.12 L912.88,380.12 L919.62,385.12 L920.38,386.38 L920.12,419.38 L913.12,424.88 L884.38,424.88 L878.38,420.38 L877.38,418.88 L877.38,386.12 Z"/><path d="M952.62,326.62 L952.12,419.62 L966.88,441.88 L985.62,441.88 L985.88,424.88 L974.38,424.38 L967.88,413.62 L967.88,326.88 Z"/><path d="M1018.38,363.62 L1000.88,377.12 L1001.12,428.88 L1018.88,441.88 L1059.62,441.88 L1076.38,429.62 L1077.62,427.88 L1077.12,376.38 L1058.88,363.12 Z M1025.12,380.12 L1052.88,380.12 L1060.38,385.62 L1060.62,419.12 L1053.62,424.88 L1024.88,424.88 L1018.12,419.62 L1017.88,385.88 Z"/><path d="M1107.88,363.38 L1091.12,377.62 L1091.12,427.62 L1107.88,441.88 L1146.88,441.88 L1151.88,438.62 L1152.38,455.88 L1144.88,461.88 L1120.62,461.88 L1109.12,452.12 L1108.12,452.12 L1097.88,465.12 L1114.38,478.62 L1150.88,478.62 L1169.38,464.88 L1169.38,364.12 L1167.88,363.12 L1153.38,363.12 L1152.38,364.12 L1152.38,366.38 L1151.12,366.62 L1146.62,363.12 Z M1108.88,384.88 L1114.88,380.12 L1144.88,380.12 L1152.38,386.62 L1152.12,419.12 L1145.12,424.62 L1113.88,424.38 L1108.62,419.62 L1108.12,418.12 L1108.12,386.12 Z"/><path d="M1187.38,363.12 L1185.62,364.12 L1185.62,441.12 L1186.12,441.88 L1200.12,441.88 L1200.62,364.12 L1199.62,363.12 Z M1186.12,337.12 L1186.12,353.62 L1200.38,353.88 L1200.62,337.12 Z"/><path d="M1215.88,376.88 L1215.62,427.62 L1216.62,429.38 L1233.88,441.88 L1277.12,441.88 L1293.12,429.38 L1293.12,427.88 L1282.38,415.38 L1270.88,424.88 L1239.88,424.88 L1232.88,419.12 L1232.88,409.12 L1233.88,408.38 L1294.12,407.88 L1293.88,377.12 L1278.38,364.12 L1275.62,363.12 L1234.38,363.12 Z M1232.88,385.88 L1240.38,380.12 L1270.38,380.12 L1276.88,385.38 L1277.12,390.88 L1276.12,392.12 L1233.62,392.12 L1232.88,391.38 Z"/><path d="M1323.38,363.38 L1308.12,377.12 L1307.88,396.62 L1323.38,410.88 L1354.88,411.12 L1360.62,416.38 L1360.88,419.88 L1355.12,424.88 L1309.62,424.88 L1308.88,426.12 L1309.12,441.62 L1361.12,441.88 L1377.38,427.62 L1377.38,409.12 L1361.12,393.88 L1329.88,393.88 L1324.88,389.62 L1324.38,385.12 L1330.12,380.12 L1373.62,380.12 L1373.88,363.88 L1372.62,363.12 Z"/></g>
+            <g id="tsheen" fill="url(#sheen)" fill-rule="evenodd" opacity="0"><path d="M442.38,146.88 L442.38,275.62 L485.88,312.12 L587.12,312.12 L598.12,302.62 L598.62,310.88 L599.38,311.88 L641.88,311.38 L641.62,111.62 L600.12,111.38 L598.62,112.38 L598.88,117.88 L597.62,119.12 L586.62,111.38 L486.12,111.38 Z M487.38,166.38 L501.88,154.88 L578.38,154.88 L598.62,176.88 L598.12,250.38 L580.38,268.12 L500.62,267.62 L486.38,255.12 L486.38,167.88 Z"/><path d="M837.38,111.62 L727.12,111.62 L680.12,146.12 L680.12,276.62 L726.38,311.62 L836.88,312.12 L879.38,278.12 L878.12,275.38 L851.12,243.62 L821.12,268.12 L742.12,268.12 L724.12,254.38 L724.12,228.62 L725.62,227.38 L880.38,226.88 L880.38,146.88 Z M724.12,169.12 L742.12,154.88 L821.38,154.88 L836.12,167.12 L836.38,184.88 L835.62,185.62 L725.12,185.62 L724.12,184.62 Z"/><path d="M914.88,111.12 L914.88,225.62 L990.38,311.88 L1030.62,311.62 L1100.62,225.38 L1100.62,111.62 L1057.38,111.62 L1057.12,209.38 L1009.88,266.62 L1008.88,266.62 L960.62,210.88 L958.38,207.38 L958.12,111.38 Z"/><path d="M1139.62,111.12 L1139.12,311.62 L1176.38,312.12 L1177.12,311.38 L1177.12,112.12 L1176.62,111.12 Z M1139.38,44.12 L1139.38,88.12 L1177.38,88.38 L1177.88,44.38 Z"/><path d="M1339.12,111.12 L1281.12,111.12 L1264.12,126.62 L1263.12,125.88 L1262.62,111.12 L1219.88,111.38 L1220.12,312.12 L1263.12,311.62 L1263.62,167.38 L1279.88,154.88 L1324.12,154.88 L1348.88,173.12 L1349.88,173.12 L1374.12,139.38 L1374.38,138.12 Z"/><path d="M449.12,326.62 L448.88,362.38 L447.12,363.38 L432.88,363.38 L432.12,364.38 L432.12,378.88 L432.62,380.12 L447.62,380.12 L448.88,380.88 L448.88,441.12 L449.38,441.88 L464.88,442.12 L465.38,380.88 L466.38,380.12 L483.12,380.12 L483.12,363.62 L465.62,362.88 L465.38,326.88 Z"/><path d="M513.38,363.88 L496.38,376.88 L496.62,428.88 L514.38,441.88 L558.12,441.62 L573.88,429.12 L572.88,426.88 L563.38,415.62 L561.38,416.38 L551.38,424.88 L520.12,424.88 L513.38,419.12 L513.38,409.12 L514.12,408.38 L574.12,408.38 L574.38,377.12 L556.88,363.12 L515.12,363.12 Z M513.38,385.88 L520.88,380.12 L550.88,380.12 L557.12,385.12 L557.62,390.88 L556.62,392.12 L514.12,392.12 L513.38,391.38 Z"/><path d="M608.12,363.38 L589.88,377.12 L590.12,428.62 L608.38,441.88 L651.88,441.88 L668.38,428.12 L668.62,411.88 L667.62,411.12 L652.12,411.38 L651.62,419.38 L645.38,424.88 L614.12,424.88 L608.62,420.88 L606.88,417.88 L607.12,385.88 L614.62,380.12 L645.12,380.12 L651.38,385.12 L652.12,393.88 L668.12,393.88 L668.38,377.12 L651.88,363.38 Z"/><path d="M684.62,326.88 L684.88,441.62 L701.38,441.62 L701.88,389.12 L710.38,380.12 L733.88,380.12 L741.12,386.88 L741.12,441.38 L757.62,441.88 L757.88,376.88 L744.88,366.62 L738.88,363.12 L706.12,363.12 L701.88,366.12 L701.38,326.88 Z"/><path d="M773.88,363.38 L773.38,441.62 L790.38,441.38 L790.88,385.62 L798.12,380.12 L822.38,380.12 L828.38,384.62 L830.12,387.12 L830.12,441.62 L846.62,441.88 L846.88,376.88 L827.88,363.12 L798.12,363.12 L795.38,364.38 L791.38,368.38 L790.38,368.12 L789.88,363.38 Z"/><path d="M878.38,363.38 L861.38,375.88 L860.38,377.38 L860.62,428.62 L878.38,441.88 L919.62,441.62 L937.12,428.12 L936.88,376.62 L919.12,363.38 Z M878.62,384.62 L884.88,380.12 L912.88,380.12 L919.62,385.12 L920.38,386.38 L920.12,419.38 L913.12,424.88 L884.38,424.88 L878.38,420.38 L877.38,418.88 L877.38,386.12 Z"/><path d="M952.62,326.62 L952.12,419.62 L966.88,441.88 L985.62,441.88 L985.88,424.88 L974.38,424.38 L967.88,413.62 L967.88,326.88 Z"/><path d="M1018.38,363.62 L1000.88,377.12 L1001.12,428.88 L1018.88,441.88 L1059.62,441.88 L1076.38,429.62 L1077.62,427.88 L1077.12,376.38 L1058.88,363.12 Z M1025.12,380.12 L1052.88,380.12 L1060.38,385.62 L1060.62,419.12 L1053.62,424.88 L1024.88,424.88 L1018.12,419.62 L1017.88,385.88 Z"/><path d="M1107.88,363.38 L1091.12,377.62 L1091.12,427.62 L1107.88,441.88 L1146.88,441.88 L1151.88,438.62 L1152.38,455.88 L1144.88,461.88 L1120.62,461.88 L1109.12,452.12 L1108.12,452.12 L1097.88,465.12 L1114.38,478.62 L1150.88,478.62 L1169.38,464.88 L1169.38,364.12 L1167.88,363.12 L1153.38,363.12 L1152.38,364.12 L1152.38,366.38 L1151.12,366.62 L1146.62,363.12 Z M1108.88,384.88 L1114.88,380.12 L1144.88,380.12 L1152.38,386.62 L1152.12,419.12 L1145.12,424.62 L1113.88,424.38 L1108.62,419.62 L1108.12,418.12 L1108.12,386.12 Z"/><path d="M1187.38,363.12 L1185.62,364.12 L1185.62,441.12 L1186.12,441.88 L1200.12,441.88 L1200.62,364.12 L1199.62,363.12 Z M1186.12,337.12 L1186.12,353.62 L1200.38,353.88 L1200.62,337.12 Z"/><path d="M1215.88,376.88 L1215.62,427.62 L1216.62,429.38 L1233.88,441.88 L1277.12,441.88 L1293.12,429.38 L1293.12,427.88 L1282.38,415.38 L1270.88,424.88 L1239.88,424.88 L1232.88,419.12 L1232.88,409.12 L1233.88,408.38 L1294.12,407.88 L1293.88,377.12 L1278.38,364.12 L1275.62,363.12 L1234.38,363.12 Z M1232.88,385.88 L1240.38,380.12 L1270.38,380.12 L1276.88,385.38 L1277.12,390.88 L1276.12,392.12 L1233.62,392.12 L1232.88,391.38 Z"/><path d="M1323.38,363.38 L1308.12,377.12 L1307.88,396.62 L1323.38,410.88 L1354.88,411.12 L1360.62,416.38 L1360.88,419.88 L1355.12,424.88 L1309.62,424.88 L1308.88,426.12 L1309.12,441.62 L1361.12,441.88 L1377.38,427.62 L1377.38,409.12 L1361.12,393.88 L1329.88,393.88 L1324.88,389.62 L1324.38,385.12 L1330.12,380.12 L1373.62,380.12 L1373.88,363.88 L1372.62,363.12 Z"/></g>
+          </g>
+        </g>
+        <!-- icon -->
+        <g id="icon" filter="url(#mbI)">
+          <g id="iconInner">
+            <path id="boxglow" d="M70.12,23.88 L25.12,69.88 L25.38,456.38 L70.38,494.12 L324.62,493.62 L369.12,455.62 L369.12,68.88 L323.62,23.62 Z" fill="none" style="stroke:var(--accent)" stroke-width="10" filter="url(#tglow)" opacity="0" pathLength="1" stroke-dasharray="1 1"/>
+            <path id="boxfill" d="M70.12,23.88 L25.12,69.88 L25.38,456.38 L70.38,494.12 L324.62,493.62 L369.12,455.62 L369.12,68.88 L323.62,23.62 Z" fill="url(#boxg)" opacity="0"/>
+            <path id="boxstroke" d="M70.12,23.88 L25.12,69.88 L25.38,456.38 L70.38,494.12 L324.62,493.62 L369.12,455.62 L369.12,68.88 L323.62,23.62 Z" fill="none" style="stroke:var(--accent)" stroke-width="2.2" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+            <path id="tracer" d="M70.12,23.88 L25.12,69.88 L25.38,456.38 L70.38,494.12 L324.62,493.62 L369.12,455.62 L369.12,68.88 L323.62,23.62 Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" pathLength="1" stroke-dasharray="0.03 0.97" opacity="0"/>
+            <path id="tracerglow" d="M70.12,23.88 L25.12,69.88 L25.38,456.38 L70.38,494.12 L324.62,493.62 L369.12,455.62 L369.12,68.88 L323.62,23.62 Z" fill="none" style="stroke:var(--accent)" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray="0.06 0.94" opacity="0" filter="url(#tglow)"/>
+            <g id="leafglow" filter="url(#glow)" opacity="0" style="fill:var(--accent)"><path id="leafg0" d="M313.88,298.88 L314.62,299.88 L314.62,328.88 L307.88,344.62 L247.38,405.38 L242.12,403.62 L240.88,402.38 L240.88,356.12 L247.12,341.62 L296.38,292.12 L297.88,291.88 Z"/><path id="leafg1" d="M82.12,298.12 L97.62,291.62 L99.38,291.88 L148.88,341.88 L154.62,356.38 L154.62,400.88 L153.88,402.88 L149.38,405.12 L147.12,404.12 L87.88,344.62 L81.12,329.12 L81.12,299.12 Z"/><path id="leafg2" d="M313.62,209.12 L314.62,210.38 L314.62,239.38 L307.62,255.62 L247.38,315.88 L246.38,316.12 L242.12,314.12 L240.88,312.88 L240.88,266.62 L247.12,252.12 L296.38,202.62 L297.88,202.38 Z"/><path id="leafg3" d="M82.12,208.62 L98.88,202.12 L148.88,252.38 L154.62,267.12 L154.62,311.88 L153.62,313.62 L149.38,315.62 L147.62,315.12 L87.62,254.62 L81.12,239.62 L81.12,209.88 Z"/><path id="leafg4" d="M221.38,186.12 L222.12,187.38 L221.88,429.88 L197.12,454.62 L196.12,454.62 L172.88,430.88 L172.88,186.62 L174.62,186.88 L194.12,208.88 L199.38,209.12 Z" clip-path="url(#stemclip)"/><path id="leafg5" d="M313.62,119.12 L314.62,120.12 L314.62,149.12 L307.88,165.12 L247.12,225.88 L241.38,223.38 L240.88,176.62 L246.88,162.38 L296.38,112.38 L298.88,112.62 Z"/><path id="leafg6" d="M82.12,118.62 L98.88,111.88 L148.88,162.12 L154.62,177.12 L154.62,221.88 L153.38,223.62 L149.12,225.62 L147.88,225.12 L87.62,164.62 L81.12,149.62 L80.88,120.38 Z"/></g>
+            <g id="leaves" style="fill:var(--leaf,var(--ink))"><path id="leaf0" d="M313.88,298.88 L314.62,299.88 L314.62,328.88 L307.88,344.62 L247.38,405.38 L242.12,403.62 L240.88,402.38 L240.88,356.12 L247.12,341.62 L296.38,292.12 L297.88,291.88 Z"/><path id="leaf1" d="M82.12,298.12 L97.62,291.62 L99.38,291.88 L148.88,341.88 L154.62,356.38 L154.62,400.88 L153.88,402.88 L149.38,405.12 L147.12,404.12 L87.88,344.62 L81.12,329.12 L81.12,299.12 Z"/><path id="leaf2" d="M313.62,209.12 L314.62,210.38 L314.62,239.38 L307.62,255.62 L247.38,315.88 L246.38,316.12 L242.12,314.12 L240.88,312.88 L240.88,266.62 L247.12,252.12 L296.38,202.62 L297.88,202.38 Z"/><path id="leaf3" d="M82.12,208.62 L98.88,202.12 L148.88,252.38 L154.62,267.12 L154.62,311.88 L153.62,313.62 L149.38,315.62 L147.62,315.12 L87.62,254.62 L81.12,239.62 L81.12,209.88 Z"/><path id="leaf4" d="M221.38,186.12 L222.12,187.38 L221.88,429.88 L197.12,454.62 L196.12,454.62 L172.88,430.88 L172.88,186.62 L174.62,186.88 L194.12,208.88 L199.38,209.12 Z" clip-path="url(#stemclip)"/><path id="leaf5" d="M313.62,119.12 L314.62,120.12 L314.62,149.12 L307.88,165.12 L247.12,225.88 L241.38,223.38 L240.88,176.62 L246.88,162.38 L296.38,112.38 L298.88,112.62 Z"/><path id="leaf6" d="M82.12,118.62 L98.88,111.88 L148.88,162.12 L154.62,177.12 L154.62,221.88 L153.38,223.62 L149.12,225.62 L147.88,225.12 L87.62,164.62 L81.12,149.62 L80.88,120.38 Z"/></g>
+            <g id="isheen" fill="url(#sheen)" opacity="0"><path d="M70.12,23.88 L25.12,69.88 L25.38,456.38 L70.38,494.12 L324.62,493.62 L369.12,455.62 L369.12,68.88 L323.62,23.62 Z" opacity=".22"/><path d="M313.88,298.88 L314.62,299.88 L314.62,328.88 L307.88,344.62 L247.38,405.38 L242.12,403.62 L240.88,402.38 L240.88,356.12 L247.12,341.62 L296.38,292.12 L297.88,291.88 Z"/><path d="M82.12,298.12 L97.62,291.62 L99.38,291.88 L148.88,341.88 L154.62,356.38 L154.62,400.88 L153.88,402.88 L149.38,405.12 L147.12,404.12 L87.88,344.62 L81.12,329.12 L81.12,299.12 Z"/><path d="M313.62,209.12 L314.62,210.38 L314.62,239.38 L307.62,255.62 L247.38,315.88 L246.38,316.12 L242.12,314.12 L240.88,312.88 L240.88,266.62 L247.12,252.12 L296.38,202.62 L297.88,202.38 Z"/><path d="M82.12,208.62 L98.88,202.12 L148.88,252.38 L154.62,267.12 L154.62,311.88 L153.62,313.62 L149.38,315.62 L147.62,315.12 L87.62,254.62 L81.12,239.62 L81.12,209.88 Z"/><path d="M221.38,186.12 L222.12,187.38 L221.88,429.88 L197.12,454.62 L196.12,454.62 L172.88,430.88 L172.88,186.62 L174.62,186.88 L194.12,208.88 L199.38,209.12 Z"/><path d="M313.62,119.12 L314.62,120.12 L314.62,149.12 L307.88,165.12 L247.12,225.88 L241.38,223.38 L240.88,176.62 L246.88,162.38 L296.38,112.38 L298.88,112.62 Z"/><path d="M82.12,118.62 L98.88,111.88 L148.88,162.12 L154.62,177.12 L154.62,221.88 L153.38,223.62 L149.12,225.62 L147.88,225.12 L87.62,164.62 L81.12,149.62 L80.88,120.38 Z"/></g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+  <div id="grain"></div>
+  <div id="vig"></div>
+  <div id="black"></div>
+</div>
+<script>
+const LEAVES = [{"stem": false, "side": -1, "row": 0, "ox": 244.875, "oy": 399.875}, {"stem": false, "side": 1, "row": 0, "ox": 150.875, "oy": 399.375}, {"stem": false, "side": -1, "row": 1, "ox": 244.875, "oy": 310.375}, {"stem": false, "side": 1, "row": 1, "ox": 150.875, "oy": 309.875}, {"stem": true}, {"stem": false, "side": -1, "row": 2, "ox": 244.875, "oy": 220.125}, {"stem": false, "side": 1, "row": 2, "ox": 150.875, "oy": 219.875}];
+const AEVIR_X = [442.75, 680.5, 914.75, 1139.5, 1220.0], TECH_X = [432.5, 496.75, 590.25, 685.0, 773.5, 860.75, 952.5, 1001.25, 1091.5, 1186.0, 1216.0, 1308.25];
+const DUR = 6.0;
+const root = document.documentElement;
+const q = new URLSearchParams(location.search);
+if (q.get('theme') === 'light') root.dataset.theme = 'light';
+const LIGHT = root.dataset.theme === 'light';
+if (LIGHT) document.getElementById('leaves').style.setProperty('--leaf', 'var(--bg-in)');
+
+// ---------- helpers ----------
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const E = {
+  outCubic: x => 1 - Math.pow(1 - x, 3),
+  outQuart: x => 1 - Math.pow(1 - x, 4),
+  outExpo: x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x),
+  inOutCubic: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  inOutQuint: x => x < .5 ? 16 * x ** 5 : 1 - Math.pow(-2 * x + 2, 5) / 2,
+  inOutSine: x => -(Math.cos(Math.PI * x) - 1) / 2,
+  outBack: (x, s = 1.55) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2),
+};
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const $ = id => document.getElementById(id);
+
+// ---------- grain tile ----------
+(() => {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const x = c.getContext('2d'), d = x.createImageData(256, 256), r = rng(7);
+  for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  x.putImageData(d, 0, 0); $('grain').style.backgroundImage = `url(${c.toDataURL()})`;
+})();
+
+// ---------- particles (soil dust rising) ----------
+const P = []; { const r = rng(42); for (let i = 0; i < 140; i++) P.push({ x: r() * 1920, y: r() * 1080, v: 12 + r() * 34, s: .6 + r() * 2.1, ph: r() * 6.28, f: .6 + r() * 1.6, a: .15 + r() * .55, dr: (r() - .5) * 14, z: r() }); }
+const fx = $('fx').getContext('2d');
+function drawFx(t) {
+  fx.clearRect(0, 0, 1920, 1080);
+  const fade = E.outCubic(prog(t, .2, 1.6));
+  const pc = getComputedStyle(root).getPropertyValue('--pcol').trim();
+  for (const p of P) {
+    let y = ((p.y - p.v * t) % 1180 + 1180) % 1180 - 50;
+    const x = p.x + Math.sin(t * .6 + p.ph) * p.dr;
+    const tw = .55 + .45 * Math.sin(t * p.f * 2 + p.ph);
+    const hz = Math.pow(clamp(y / 1080), 1.2);                 // denser near the ground
+    const a = p.a * tw * fade * (.25 + .75 * hz) * (LIGHT ? .45 : 1);
+    if (a < .01) continue;
+    const s = p.s * (.6 + p.z * .8);
+    fx.beginPath(); fx.fillStyle = `rgba(${pc},${a})`;
+    fx.arc(x, y, s, 0, 6.283); fx.fill();
+    if (p.z > .8 && !LIGHT) { fx.beginPath(); fx.fillStyle = `rgba(${pc},${a * .12})`; fx.arc(x, y, s * 5, 0, 6.283); fx.fill(); }
+  }
+}
+
+// ---------- layout ----------
+const SC = 0.86;                       // lockup scale
+const LCX = 701.5, LCY = 259;          // lockup center in logo units
+const ICX = 197, ICY = 259;            // icon center
+const ICON_R = 369;                    // icon right edge
+
+function iconDX(t) { return 504 * (1 - E.inOutQuint(prog(t, 2.05, 3.25))); }
+function textDX(t) { return -560 * (1 - E.inOutQuint(prog(t, 2.18, 3.45))); }
+function techDX(t) { return -560 * (1 - E.inOutQuint(prog(t, 2.32, 3.62))); }
+
+function render(t) {
+  drawFx(t);
+  $('grain').style.backgroundPosition = `${Math.floor(t * 60 * 97) % 256}px ${Math.floor(t * 60 * 61) % 256}px`;
+  $('black').style.opacity = 1 - E.outCubic(prog(t, 0, .7));
+
+  // camera: slow continuous push-in
+  const cam = lerp(.955, 1.0, E.outCubic(prog(t, 0, DUR)));
+  $('cam').setAttribute('transform', `translate(960 540) scale(${cam}) translate(-960 -540)`);
+  $('lock').setAttribute('transform', `translate(${960 - LCX * SC} ${540 - LCY * SC}) scale(${SC})`);
+
+  // ---- icon frame build ----
+  const dx = iconDX(t);
+  const iconScale = lerp(1, 1.3, 1 - E.inOutQuint(prog(t, 2.05, 3.25))) * lerp(.93, 1, E.outCubic(prog(t, .2, 1.7)));
+  $('iconInner').setAttribute('transform', `translate(${ICX + dx} ${ICY}) scale(${iconScale}) translate(${-ICX} ${-ICY})`);
+
+  const draw = E.inOutCubic(prog(t, .25, 1.35));
+  $('boxstroke').setAttribute('stroke-dashoffset', 1 - draw);
+  $('boxstroke').setAttribute('opacity', LIGHT ? 1 - E.outCubic(prog(t, 1.4, 2.0)) : lerp(1, .28, E.outCubic(prog(t, 1.3, 2.2))));
+  $('boxglow').setAttribute('stroke-dashoffset', 1 - draw);
+  $('boxglow').setAttribute('opacity', .55 * (1 - E.outCubic(prog(t, 1.2, 2.0))) * (LIGHT ? .5 : 1));
+  const tr = prog(t, .25, 1.35), trOn = Math.sin(Math.PI * clamp(tr * 1.0)) ;
+  $('tracer').setAttribute('stroke-dashoffset', -(E.inOutCubic(tr) - .03));
+  $('tracer').setAttribute('opacity', trOn * (LIGHT ? .0 : .95));
+  $('tracerglow').setAttribute('stroke-dashoffset', -(E.inOutCubic(tr) - .06));
+  $('tracerglow').setAttribute('opacity', trOn * .9);
+  $('boxfill').setAttribute('opacity', E.inOutSine(prog(t, .85, 1.55)));
+
+  // ---- stem rises from the soil ----
+  const st = E.outExpo(prog(t, 1.05, 1.75));
+  $('stemR').setAttribute('y', 456 - 272 * st);
+  $('stemR').setAttribute('height', 272 * st + 2);
+
+  // ---- leaves grow outward, bottom row first ----
+  let glowSum = 0;
+  LEAVES.forEach((L, i) => {
+    if (L.stem) return;
+    const start = 1.32 + L.row * .13 + (L.side > 0 ? .04 : 0);
+    const p = prog(t, start, start + .62);
+    const s = p <= 0 ? 0 : E.outBack(p, 1.35);
+    const rot = (1 - E.outCubic(p)) * 28 * L.side;
+    const el = $('leaf' + i), gl = $('leafg' + i);
+    const tf = `translate(${L.ox} ${L.oy}) rotate(${rot}) scale(${Math.max(s, 0.0001)}) translate(${-L.ox} ${-L.oy})`;
+    el.setAttribute('transform', tf); gl.setAttribute('transform', tf);
+    el.setAttribute('opacity', clamp(p * 3));
+    glowSum += Math.sin(Math.PI * clamp(p * 1.2)) ;
+  });
+  const settle = E.outCubic(prog(t, 2.1, 3.0));
+  $('leafglow').setAttribute('opacity', clamp(glowSum / 2.2) * (LIGHT ? .5 : .85) + (LIGHT ? 0 : .12 * settle) + pulse(t) * (LIGHT ? .35 : .6));
+  $('halo1').setAttribute('opacity', (E.outCubic(prog(t, 1.3, 2.3)) * (1 - .55 * settle) + .35 * pulse(t)) * (LIGHT ? .35 : .55));
+  $('halo1').setAttribute('cx', ICX + dx);
+
+  // ---- wordmark slides out from behind the icon ----
+  const tdx = textDX(t), hdx = techDX(t);
+  $('revealR').setAttribute('x', (ICON_R - ICX) * iconScale + ICX + dx + 6);
+  $('aevir').setAttribute('transform', `translate(${tdx} 0)`);
+  $('tech').setAttribute('transform', `translate(${hdx} 0)`);
+  // per-letter settle: tiny tracking compression + fade as each letter clears the icon
+  [...$('aevir').children].forEach((el, i) => {
+    const a = E.outCubic(prog(t, 2.35 + i * .07, 3.35 + i * .07));
+    el.setAttribute('transform', `translate(${(1 - a) * (i - 2) * 18} 0)`);
+    el.setAttribute('opacity', lerp(.0, 1, E.outCubic(prog(t, 2.25 + i * .06, 2.95 + i * .06))));
+  });
+  [...$('tech').children].forEach((el, i) => {
+    const a = E.outQuart(prog(t, 2.6 + i * .035, 3.75 + i * .035));
+    el.setAttribute('transform', `translate(${(1 - a) * (i - 5.5) * 14} ${(1 - a) * 10})`);
+    el.setAttribute('opacity', E.outCubic(prog(t, 2.55 + i * .04, 3.3 + i * .04)));
+  });
+  // directional motion blur from velocity
+  const h = 1 / 240;
+  const vI = Math.abs(iconDX(t + h) - iconDX(t - h)) / (2 * h);
+  const vT = Math.abs(textDX(t + h) - textDX(t - h)) / (2 * h);
+  $('mbIb').setAttribute('stdDeviation', `${Math.min(vI * .005, 10)} 0`);
+  $('mbTb').setAttribute('stdDeviation', `${Math.min(vT * .005, 10)} 0`);
+
+  // ---- light sheen sweep ----
+  const sw = E.inOutCubic(prog(t, 3.85, 5.0));
+  const sx = lerp(-200, 1700, sw);
+  $('sheen').setAttribute('gradientTransform', `translate(${sx} 0) skewX(-22)`);
+  const shOn = sw > 0 && sw < 1 ? 1 : 0;
+  $('tsheen').setAttribute('opacity', shOn * (LIGHT ? .35 : .55));
+  $('isheen').setAttribute('opacity', shOn * (LIGHT ? .5 : .55));
+  // keep sheen copies aligned with their letters
+  $('tsheen').setAttribute('transform', '');
+}
+function pulse(t) { const p = prog(t, 4.15, 5.3); return Math.sin(Math.PI * p) * (p > 0 && p < 1); }
+
+window.render = render;
+// live preview mode
+if (!q.has('static')) {
+  const loop = q.has('loop');
+  let t0 = performance.now();
+  (function tick(now) { let t = (now - t0) / 1000; if (loop) t %= (DUR + 1); render(Math.min(t, DUR)); requestAnimationFrame(tick); })(t0);
+  addEventListener('click', () => t0 = performance.now());
+} else render(0);
+</script>
+</body></html>

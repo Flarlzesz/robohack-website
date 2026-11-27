@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-high": "#dce9ff", "secondary": "#0051d5", "secondary-fixed": "#dbe1ff", "primary-container": "#131b2e", "primary-fixed-dim": "#bec6e0", "error": "#ba1a1a", "primary-fixed": "#dae2fd", "tertiary": "#000000", "inverse-primary": "#bec6e0", "surface-bright": "#f8f9ff", "on-tertiary-container": "#009482", "background": "#f8f9ff", "primary": "#000000", "surface-dim": "#cbdbf5", "on-primary-fixed": "#131b2e", "surface-variant": "#d3e4fe", "on-background": "#0b1c30", "on-secondary": "#ffffff", "on-primary-container": "#7c839b", "on-tertiary-fixed-variant": "#005046", "outline": "#76777d", "on-surface-variant": "#45464d", "surface-container": "#e5eeff", "surface": "#f8f9ff", "secondary-fixed-dim": "#b4c5ff", "error-container": "#ffdad6", "tertiary-container": "#00201b", "inverse-surface": "#213145", "on-tertiary": "#ffffff", "on-secondary-fixed-variant": "#003ea8", "tertiary-fixed-dim": "#65dac4", "on-error": "#ffffff", "surface-container-highest": "#d3e4fe", "on-surface": "#0b1c30", "on-error-container": "#93000a", "secondary-container": "#316bf3", "surface-container-low": "#eff4ff", "on-primary-fixed-variant": "#3f465c", "surface-tint": "#565e74", "on-secondary-container": "#fefcff", "inverse-on-surface": "#eaf1ff", "tertiary-fixed": "#83f6e0", "on-tertiary-fixed": "#00201b", "on-secondary-fixed": "#00174b", "outline-variant": "#c6c6cd", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "gutter-lg": "1rem", "space-xs": "0.25rem", "gutter": "0.75rem", "margin": "1rem", "space-lg": "1rem", "margin-lg": "1.5rem", "space-md": "0.75rem", "space-xl": "1.5rem" }, "fontFamily": { "label-mono-lg": [ "JetBrains Mono" ], "caption": [ "Inter" ], "body-md": [ "Inter" ], "headline-md": [ "Inter" ], "label-mono-sm": [ "JetBrains Mono" ], "body-sm": [ "Inter" ], "label-mono-md": [ "JetBrains Mono" ], "body-lg": [ "Inter" ], "headline-sm": [ "Inter" ], "headline-xl": [ "Inter" ], "headline-lg": [ "Inter" ] }, "fontSize": { "label-mono-lg": [ "18px", { "lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "caption": [ "11px", { "lineHeight": "14px", "fontWeight": "500" } ], "body-md": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-md": [ "15px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "label-mono-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ], "label-mono-md": [ "13px", { "lineHeight": "18px", "fontWeight": "500" } ], "body-lg": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-sm": [ "13px", { "lineHeight": "18px", "letterSpacing": "-0.005em", "fontWeight": "600" } ], "headline-xl": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "headline-lg": [ "18px", { "lineHeight": "24px", "letterSpacing": "-0.015em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 h-14 bg-surface-container-lowest border-b border-outline-variant/30 z-50 flex items-center justify-between px-space-lg select-none"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-primary-fixed text-[18px]">precision_manufacturing</span></div><span class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">Sidewalk Hazard Monitor</span></div><div class="h-5 w-px bg-outline-variant/40 mx-space-xs"></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container-low border border-outline-variant/30 hover:bg-surface-container hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">alt_route</span><span class="font-label-mono-sm text-label-mono-sm text-on-surface font-medium">Session 14 · Riga test route</span><span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-fixed/30 border border-tertiary-fixed-dim/50"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-on-tertiary-container opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-on-tertiary-container"></span></span><span class="font-label-mono-sm text-label-mono-sm text-on-tertiary-fixed font-semibold tracking-wide">Link OK</span></div><button class="w-8 h-8 rounded flex items-center justify-center hover:bg-surface-container-high hover:text-on-surface text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[20px]">light_mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><aside class="fixed left-0 top-14 bottom-8 w-60 bg-surface-container-lowest border-r border-outline-variant/30 z-40 overflow-y-auto py-space-md"><nav class="flex flex-col gap-space-md" data-active-classes="bg-surface-container-low text-secondary border-l-[3px] border-secondary font-semibold"><div class="flex flex-col"><div class="px-space-lg py-1 font-caption text-caption text-outline uppercase tracking-wider">Monitor</div><div class="flex flex-col"><a aria-current="page" class="flex items-center gap-space-sm px-space-lg py-2 transition-colors bg-surface-container-low text-secondary border-l-[3px] border-secondary font-semibold" data-path="overview" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span>Overview</a><a class="flex items-center gap-space-sm px-space-lg py-2 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-headline-sm text-headline-sm transition-colors border-l-[3px] border-transparent" data-path="live-map" href="#"><span class="material-symbols-outlined text-[18px]">map</span>Live Map</a><a class="flex items-center gap-space-sm px-space-lg py-2 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-headline-sm text-headline-sm transition-colors border-l-[3px] border-transparent" data-path="camera" href="#"><span class="material-symbols-outlined text-[18px]">videocam</span>Camera</a></div></div><div class="flex flex-col"><div class="px-space-lg py-1 font-caption text-caption text-outline uppercase tracking-wider">Analyse</div><div class="flex flex-col"><a class="flex items-center gap-space-sm px-space-lg py-2 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-headline-sm text-headline-sm transition-colors border-l-[3px] border-transparent" data-path="sensors" href="#"><span class="material-symbols-outlined text-[18px]">sensors</span>Sensors</a><a class="flex items-center gap-space-sm px-space-lg py-2 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-headline-sm text-headline-sm transition-colors border-l-[3px] border-transparent" data-path="records" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span>Records</a><a class="flex items-center gap-space-sm px-space-lg py-2 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-headline-sm text-headline-sm transition-colors border-l-[3px] border-transparent" data-path="sessions" href="#"><span class="material-symbols-outlined text-[18px]">history</span>Sessions</a></div></div><div class="flex flex-col"><div class="px-space-lg py-1 font-caption text-caption text-outline uppercase tracking-wider">System</div><div class="flex flex-col"><a class="flex items-center gap-space-sm px-space-lg py-2 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-headline-sm text-headline-sm transition-colors border-l-[3px] border-transparent" data-path="device-health" href="#"><span class="material-symbols-outlined text-[18px]">health_and_safety</span>Device Health</a><a class="flex items-center gap-space-sm px-space-lg py-2 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-headline-sm text-headline-sm transition-colors border-l-[3px] border-transparent" data-path="test-bench" href="#"><span class="material-symbols-outlined text-[18px]">build_circle</span>Test Bench</a><a class="flex items-center gap-space-sm px-space-lg py-2 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-headline-sm text-headline-sm transition-colors border-l-[3px] border-transparent" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">tune</span>Settings</a></div></div><div class="flex flex-col"><div class="flex flex-col"></div></div></nav></aside><div class="pl-60 min-h-screen flex flex-col"><main class="flex-1 pt-14 pb-8 p-margin-lg bg-surface w-full"><div class="flex flex-col w-full font-body-md text-body-md text-[#111827] bg-[#F4F6F8] p-6 gap-6 antialiased">
+<!-- PAGE HEADER -->
+<header class="flex items-center justify-between h-[72px] shrink-0">
+<div class="flex flex-col justify-center">
+<span class="font-caption text-caption text-[#6B7280] mb-1">Monitor / Overview</span>
+<h1 class="font-headline-xl text-headline-xl font-semibold text-[#111827] tracking-tight">Overview</h1>
+</div>
+<!-- Segmented control pills -->
+<div class="inline-flex items-center p-1 rounded-lg bg-[#E5E7EB] text-body-sm">
+<button class="px-3.5 py-1.5 rounded-md font-headline-sm text-headline-sm bg-[#FFFFFF] text-[#111827] shadow-sm transition-all" type="button">Live</button>
+<button class="px-3.5 py-1.5 rounded-md font-body-sm text-body-sm text-[#4B5563] hover:text-[#111827] transition-colors" type="button">Last 5 min</button>
+<button class="px-3.5 py-1.5 rounded-md font-body-sm text-body-sm text-[#4B5563] hover:text-[#111827] transition-colors" type="button">Session</button>
+</div>
+</header>
+<!-- ROW 1: 5 KPI TILES -->
+<section class="grid grid-cols-5 gap-6">
+<!-- Tile 1: Current surface -->
+<div class="h-[112px] bg-[#FFFFFF] rounded-lg p-4 flex flex-col justify-between shadow-sm" style="border: 1px solid #E1E5EA;">
+<span class="font-caption text-caption text-[#6B7280]">Current surface</span>
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded flex items-center justify-center bg-[#F0FDFA] text-[#0F9D8A]">
+<span class="material-symbols-outlined text-[18px]">grain</span>
+</div>
+<span class="font-label-mono-lg text-label-mono-lg font-semibold text-[#111827] tracking-tight">Salted</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-[#6B7280]">for 1 min 14 s</span>
+</div>
+<!-- Tile 2: GNSS fix -->
+<div class="h-[112px] bg-[#FFFFFF] rounded-lg p-4 flex flex-col justify-between shadow-sm" style="border: 1px solid #E1E5EA;">
+<span class="font-caption text-caption text-[#6B7280]">GNSS fix</span>
+<div class="flex items-center gap-2">
+<span class="font-label-mono-lg text-label-mono-lg font-semibold text-[#111827] tracking-tight">GPS</span>
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#16A34A]"></span>
+<span class="font-label-mono-sm text-label-mono-sm font-semibold">OK</span>
+</div>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-[#6B7280]">fix type 1</span>
+</div>
+<!-- Tile 3: Surface temp -->
+<div class="h-[112px] bg-[#FFFFFF] rounded-lg p-4 flex flex-col justify-between shadow-sm" style="border: 1px solid #E1E5EA;">
+<span class="font-caption text-caption text-[#6B7280]">Surface temperature</span>
+<div class="flex items-baseline">
+<span class="font-label-mono-lg text-label-mono-lg font-semibold text-[#111827] tracking-tight">-2.35</span>
+<span class="font-label-mono-md text-label-mono-md text-[#6B7280] ml-1">°C</span>
+</div>
+<span class="font-caption text-caption text-[#6B7280]">nominal range</span>
+</div>
+<!-- Tile 4: Record rate -->
+<div class="h-[112px] bg-[#FFFFFF] rounded-lg p-4 flex flex-col justify-between shadow-sm" style="border: 1px solid #E1E5EA;">
+<span class="font-caption text-caption text-[#6B7280]">Record rate</span>
+<div class="flex items-center gap-2">
+<div class="flex items-baseline">
+<span class="font-label-mono-lg text-label-mono-lg font-semibold text-[#111827] tracking-tight">5.0</span>
+<span class="font-label-mono-md text-label-mono-md text-[#6B7280] ml-1">Hz</span>
+</div>
+<span class="relative flex h-2 w-2 ml-1">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16A34A] opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-[#16A34A]"></span>
+</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-[#16A34A]">0 dropped pkts</span>
+</div>
+<!-- Tile 5: Slip -->
+<div class="h-[112px] bg-[#FFFFFF] rounded-lg p-4 flex flex-col justify-between shadow-sm" style="border: 1px solid #E1E5EA;">
+<span class="font-caption text-caption text-[#6B7280]">Slip</span>
+<div class="flex items-center gap-2">
+<span class="font-label-mono-lg text-label-mono-lg font-semibold text-[#111827] tracking-tight">None</span>
+<span class="w-2 h-2 rounded-full bg-[#16A34A]"></span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-[#6B7280]">last slip 02:41 ago</span>
+</div>
+</section>
+<!-- ROW 2: ROUTE (8 COLS) + SURFACE NOW (4 COLS) -->
+<section class="grid grid-cols-12 gap-6 h-[360px]">
+<!-- Left: Route Card -->
+<div class="col-span-8 bg-[#FFFFFF] rounded-lg flex flex-col shadow-sm overflow-hidden" style="border: 1px solid #E1E5EA;">
+<div class="px-5 py-3 flex justify-between items-center bg-[#FFFFFF]" style="border-bottom: 1px solid #E1E5EA;">
+<h2 class="font-headline-md text-headline-md font-semibold text-[#111827]">Route</h2>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#6B7280]"></span>
+<span class="font-body-sm text-body-sm text-[#4B5563]">Dry</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+<span class="font-body-sm text-body-sm text-[#4B5563]">Wet</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#0F9D8A]"></span>
+<span class="font-body-sm text-body-sm text-[#4B5563]">Salted</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+<span class="font-body-sm text-body-sm text-[#4B5563]">Ice</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#7C5CFF]"></span>
+<span class="font-body-sm text-body-sm text-[#4B5563]">Snow</span>
+</div>
+</div>
+</div>
+<!-- Empty grey container filling remaining card body -->
+<div class="flex-1 w-full bg-[#E9ECEF] rounded-b-[7px]"></div>
+</div>
+<!-- Right: Surface now Card -->
+<div class="col-span-4 bg-[#FFFFFF] rounded-lg flex flex-col shadow-sm" style="border: 1px solid #E1E5EA;"><div class="px-5 py-3 bg-[#FFFFFF] border-b border-[#E1E5EA]"><h2 class="font-headline-md text-headline-md font-semibold text-[#111827]">Surface now</h2></div><div class="p-5 flex flex-col justify-between flex-1 gap-4"><div class="flex items-center gap-4"><div class="w-14 h-14 rounded-full bg-[#0F9D8A] text-white flex items-center justify-center shadow-sm shrink-0"><span class="material-symbols-outlined text-[32px]">grain</span></div><div class="flex flex-col"><span class="font-headline-xl text-headline-xl font-bold text-[#111827] tracking-tight leading-none mb-1">Salted</span><span class="font-body-sm text-body-sm text-[#6B7280]">Active classification</span></div></div><div class="w-full border-t border-[#E1E5EA]"></div><div class="flex flex-col divide-y divide-[#F1F3F5]"><div class="flex justify-between items-center py-2"><span class="font-body-sm text-body-sm text-[#4B5563]">Reflectance ratio</span><span class="font-label-mono-md text-label-mono-md font-semibold text-[#111827]">1.52</span></div><div class="flex justify-between items-center py-2"><span class="font-body-sm text-body-sm text-[#4B5563]">Impedance</span><span class="font-label-mono-md text-label-mono-md font-semibold text-[#111827]">0.412 V</span></div><div class="flex justify-between items-center py-2"><span class="font-body-sm text-body-sm text-[#4B5563]">Time on this surface</span><span class="font-label-mono-md text-label-mono-md font-semibold text-[#111827]">1 min 14 s</span></div></div></div></div>
+</section>
+<!-- ROW 3: TIMELINE STRIP (12 COLS, 88px) -->
+<section class="h-[88px] bg-[#FFFFFF] rounded-lg p-4 flex flex-col justify-center shadow-sm" style="border: 1px solid #E1E5EA;"><div class="flex items-center justify-between mb-1 relative"><span class="font-headline-sm text-headline-sm font-medium text-[#374151]">Surface over time</span><div class="flex items-center gap-3"><span class="font-label-mono-sm text-label-mono-sm text-[#6B7280]">4 min window</span><span class="font-label-mono-sm text-[10px] px-1.5 py-0.5 bg-[#111827] text-white rounded font-medium shadow-xs">Now</span></div></div><div class="relative w-full"><div class="h-6 w-full rounded-full overflow-hidden flex bg-[#E5E7EB]" style="height: 24px;"><div class="h-full bg-[#6B7280]" style="width: 28%;" title="Dry (28%)"></div><div class="h-full bg-[#2563EB]" style="width: 22%;" title="Wet (22%)"></div><div class="h-full bg-[#38BDF8]" style="width: 10%;" title="Ice (10%)"></div><div class="h-full bg-[#7C5CFF]" style="width: 10%;" title="Snow (10%)"></div><div class="h-full bg-[#0F9D8A]" style="width: 30%;" title="Salted (30%)"></div></div><div class="absolute right-0 -top-2 bottom-0 w-0.5 bg-[#111827] pointer-events-none" style="height: 32px;"></div></div><div class="flex justify-between font-label-mono-sm text-caption text-[#6B7280] mt-1.5 px-0.5"><span>-04:00</span><span>-03:30</span><span>-03:00</span><span>-02:30</span><span>-02:00</span><span>-01:30</span><span>-01:00</span><span>-00:30</span><span class="font-semibold text-[#111827]">00:00 (Now)</span></div></section>
+<!-- ROW 4: FOUR CHART CARDS (3 COLS EACH, 200px TALL) WITH TOOLTIPS -->
+<section class="grid grid-cols-4 gap-6">
+<!-- Chart 1: Impedance -->
+<div class="h-[200px] bg-[#FFFFFF] rounded-lg p-4 flex flex-col justify-between shadow-sm border border-[#E1E5EA] relative select-none" data-chart-type="impedance">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-[#1F2937]">Impedance</h3>
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-[#111827]" id="chart-val-impedance">0.412 V</span>
+</div>
+<div class="relative w-full h-[120px] flex">
+<div class="flex flex-col justify-between h-[96px] pr-2 font-label-mono-sm text-caption text-[#9CA3AF] select-none text-right">
+<span>0.8 V</span><span>0.4 V</span><span>0.0 V</span>
+</div>
+<div class="relative flex-1 h-[96px] cursor-crosshair chart-hover-area">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 180 96">
+<line stroke="#F1F3F5" stroke-dasharray="3,3" stroke-width="1" x1="0" x2="180" y1="0" y2="0"></line>
+<line stroke="#F1F3F5" stroke-dasharray="3,3" stroke-width="1" x1="0" x2="180" y1="48" y2="48"></line>
+<line stroke="#E5E7EB" stroke-width="1" x1="0" x2="180" y1="96" y2="96"></line>
+<polyline fill="none" points="0,52 15,50 30,54 45,44 60,46 75,47 90,45 105,47 120,46 135,47 150,46 165,47 180,46.5" stroke="#1E293B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
+<!-- Overlay elements -->
+<line class="crosshair-line transition-opacity duration-150 pointer-events-none opacity-0" stroke="#0051d5" stroke-dasharray="2,2" stroke-width="1.2" x1="0" x2="0" y1="0" y2="96"></line>
+<circle class="crosshair-dot transition-opacity duration-150 pointer-events-none opacity-0" cx="0" cy="0" fill="#0051d5" r="3.5" stroke="#FFFFFF" stroke-width="1.5"></circle>
+</svg>
+<!-- Monospace floating tooltip -->
+<div class="chart-tooltip absolute -top-11 left-0 transform -translate-x-1/2 pointer-events-none opacity-0 transition-opacity duration-150 z-30 flex flex-col gap-0.5 bg-slate-900/95 backdrop-blur-xs text-white rounded px-2.5 py-1.5 shadow-xl border border-slate-700/80 font-label-mono-sm text-[11px] whitespace-nowrap"></div>
+<div class="flex justify-between font-label-mono-sm text-caption text-[#9CA3AF] mt-2">
+<span>-60 s</span><span>-30 s</span><span>now</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Chart 2: Optical -->
+<div class="h-[200px] bg-[#FFFFFF] rounded-lg p-4 flex flex-col justify-between shadow-sm border border-[#E1E5EA] relative select-none" data-chart-type="optical">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-[#1F2937]">Optical</h3>
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-[#111827]" id="chart-val-optical">R 1.52</span>
+</div>
+<div class="flex items-center gap-2 font-label-mono-sm text-[10px] text-[#6B7280]">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full" style="background-color: #1E293B;"></span>LED A 940 nm</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full" style="background-color: #F59E0B;"></span>LED B 660 nm</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full" style="background-color: #94A3B8;"></span>Dark</span>
+</div>
+</div>
+<div class="relative w-full h-[120px] flex">
+<div class="flex flex-col justify-between h-[96px] pr-2 font-label-mono-sm text-caption text-[#9CA3AF] select-none text-right">
+<span>2.0</span><span>1.0</span><span>0.0</span>
+</div>
+<div class="relative flex-1 h-[96px] cursor-crosshair chart-hover-area">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 180 96">
+<line stroke="#F1F3F5" stroke-dasharray="3,3" stroke-width="1" x1="0" x2="180" y1="0" y2="0"></line>
+<line stroke="#F1F3F5" stroke-dasharray="3,3" stroke-width="1" x1="0" x2="180" y1="48" y2="48"></line>
+<line stroke="#E5E7EB" stroke-width="1" x1="0" x2="180" y1="96" y2="96"></line>
+<polyline fill="none" points="0,30 20,28 40,34 60,26 80,30 100,28 120,32 140,27 160,29 180,28" stroke="#1E293B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></polyline>
+<polyline fill="none" points="0,52 20,54 40,50 60,56 80,49 100,53 120,50 140,53 160,49 180,50" stroke="#F59E0B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></polyline>
+<polyline fill="none" points="0,92 20,91 40,93 60,92 80,92 100,91 120,92 140,93 160,91 180,92" stroke="#94A3B8" stroke-dasharray="2,2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25"></polyline>
+<!-- Overlay elements -->
+<line class="crosshair-line transition-opacity duration-150 pointer-events-none opacity-0" stroke="#0051d5" stroke-dasharray="2,2" stroke-width="1.2" x1="0" x2="0" y1="0" y2="96"></line>
+<circle class="crosshair-dot-a transition-opacity duration-150 pointer-events-none opacity-0" cx="0" cy="0" fill="#1E293B" r="3.5" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<circle class="crosshair-dot-b transition-opacity duration-150 pointer-events-none opacity-0" cx="0" cy="0" fill="#F59E0B" r="3.5" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<circle class="crosshair-dot-dark transition-opacity duration-150 pointer-events-none opacity-0" cx="0" cy="0" fill="#94A3B8" r="3" stroke="#FFFFFF" stroke-width="1.5"></circle>
+</svg>
+<!-- Monospace floating tooltip -->
+<div class="chart-tooltip absolute -top-16 left-0 transform -translate-x-1/2 pointer-events-none opacity-0 transition-opacity duration-150 z-30 flex flex-col gap-0.5 bg-slate-900/95 backdrop-blur-xs text-white rounded px-2.5 py-1.5 shadow-xl border border-slate-700/80 font-label-mono-sm text-[11px] whitespace-nowrap"></div>
+<div class="flex justify-between font-label-mono-sm text-caption text-[#9CA3AF] mt-2">
+<span>-60 s</span><span>-30 s</span><span>now</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Chart 3: Temperature -->
+<div class="h-[200px] bg-[#FFFFFF] rounded-lg p-4 flex flex-col justify-between shadow-sm border border-[#E1E5EA] relative select-none" data-chart-type="temperature">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-[#1F2937]">Temperature</h3>
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-[#111827]" id="chart-val-temp">-2.35 °C</span>
+</div>
+<div class="relative w-full h-[120px] flex">
+<div class="flex flex-col justify-between h-[96px] pr-2 font-label-mono-sm text-caption text-[#9CA3AF] select-none text-right">
+<span>0 °C</span><span>-2 °C</span><span>-4 °C</span>
+</div>
+<div class="relative flex-1 h-[96px] cursor-crosshair chart-hover-area">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 180 96">
+<line stroke="#F1F3F5" stroke-dasharray="3,3" stroke-width="1" x1="0" x2="180" y1="0" y2="0"></line>
+<line stroke="#F1F3F5" stroke-dasharray="3,3" stroke-width="1" x1="0" x2="180" y1="48" y2="48"></line>
+<line stroke="#E5E7EB" stroke-width="1" x1="0" x2="180" y1="96" y2="96"></line>
+<polyline fill="none" points="0,55 25,56 50,57 75,56 100,58 125,57 150,56 180,56.4" stroke="#1E293B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
+<!-- Overlay elements -->
+<line class="crosshair-line transition-opacity duration-150 pointer-events-none opacity-0" stroke="#0051d5" stroke-dasharray="2,2" stroke-width="1.2" x1="0" x2="0" y1="0" y2="96"></line>
+<circle class="crosshair-dot transition-opacity duration-150 pointer-events-none opacity-0" cx="0" cy="0" fill="#0051d5" r="3.5" stroke="#FFFFFF" stroke-width="1.5"></circle>
+</svg>
+<!-- Monospace floating tooltip -->
+<div class="chart-tooltip absolute -top-11 left-0 transform -translate-x-1/2 pointer-events-none opacity-0 transition-opacity duration-150 z-30 flex flex-col gap-0.5 bg-slate-900/95 backdrop-blur-xs text-white rounded px-2.5 py-1.5 shadow-xl border border-slate-700/80 font-label-mono-sm text-[11px] whitespace-nowrap"></div>
+<div class="flex justify-between font-label-mono-sm text-caption text-[#9CA3AF] mt-2">
+<span>-60 s</span><span>-30 s</span><span>now</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Chart 4: Acceleration -->
+<div class="h-[200px] bg-[#FFFFFF] rounded-lg p-4 flex flex-col justify-between shadow-sm border border-[#E1E5EA] relative select-none" data-chart-type="acceleration">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-[#1F2937]">Acceleration</h3>
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-[#111827]" id="chart-val-acc">z 1.00 g</span>
+</div>
+<div class="flex items-center gap-2 font-label-mono-sm text-[10px] text-[#6B7280]">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full" style="background-color: #F59E0B;"></span>x</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full" style="background-color: #94A3B8;"></span>y</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full" style="background-color: #1E293B;"></span>z</span>
+</div>
+</div>
+<div class="relative w-full h-[120px] flex">
+<div class="flex flex-col justify-between h-[96px] pr-2 font-label-mono-sm text-caption text-[#9CA3AF] select-none text-right">
+<span>1.2 g</span><span>0.5 g</span><span>-0.2 g</span>
+</div>
+<div class="relative flex-1 h-[96px] cursor-crosshair chart-hover-area">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 180 96">
+<line stroke="#F1F3F5" stroke-dasharray="3,3" stroke-width="1" x1="0" x2="180" y1="0" y2="0"></line>
+<line stroke="#F1F3F5" stroke-dasharray="3,3" stroke-width="1" x1="0" x2="180" y1="48" y2="48"></line>
+<line stroke="#E5E7EB" stroke-width="1" x1="0" x2="180" y1="96" y2="96"></line>
+<polyline fill="none" points="0,14 12,12 24,15 36,13 48,15 60,11 72,16 84,13 96,14 108,12 120,15 132,13 144,12 156,15 168,13 180,14" stroke="#1E293B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></polyline>
+<polyline fill="none" points="0,82 20,81 40,83 60,82 80,83 100,81 120,82 140,83 160,82 180,82" stroke="#F59E0B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25"></polyline>
+<polyline fill="none" points="0,80 25,81 50,79 75,82 100,80 125,81 150,79 180,81" stroke="#94A3B8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25"></polyline>
+<!-- Overlay elements -->
+<line class="crosshair-line transition-opacity duration-150 pointer-events-none opacity-0" stroke="#0051d5" stroke-dasharray="2,2" stroke-width="1.2" x1="0" x2="0" y1="0" y2="96"></line>
+<circle class="crosshair-dot-z transition-opacity duration-150 pointer-events-none opacity-0" cx="0" cy="0" fill="#1E293B" r="3.5" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<circle class="crosshair-dot-x transition-opacity duration-150 pointer-events-none opacity-0" cx="0" cy="0" fill="#F59E0B" r="3" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<circle class="crosshair-dot-y transition-opacity duration-150 pointer-events-none opacity-0" cx="0" cy="0" fill="#94A3B8" r="3" stroke="#FFFFFF" stroke-width="1.5"></circle>
+</svg>
+<!-- Monospace floating tooltip -->
+<div class="chart-tooltip absolute -top-16 left-0 transform -translate-x-1/2 pointer-events-none opacity-0 transition-opacity duration-150 z-30 flex flex-col gap-0.5 bg-slate-900/95 backdrop-blur-xs text-white rounded px-2.5 py-1.5 shadow-xl border border-slate-700/80 font-label-mono-sm text-[11px] whitespace-nowrap"></div>
+<div class="flex justify-between font-label-mono-sm text-caption text-[#9CA3AF] mt-2">
+<span>-60 s</span><span>-30 s</span><span>now</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ROW 5: HAZARD EVENTS (6 COLS) + CAMERA (6 COLS, 300px TALL) -->
+<section class="grid grid-cols-12 gap-6 h-[300px]">
+<!-- Left: Recent hazard events -->
+<div class="col-span-6 h-[300px] bg-[#FFFFFF] rounded-lg p-4 flex flex-col justify-between shadow-sm" style="border: 1px solid #E1E5EA;"><div class="flex flex-col flex-1 justify-between"><h2 class="font-headline-md text-headline-md font-semibold text-[#111827] mb-1">Recent hazard events</h2><div class="flex flex-col divide-y divide-[#F1F3F5]"><div class="flex items-center justify-between py-2"><div class="flex items-center gap-3 min-w-0"><div class="w-20 shrink-0"><span class="inline-flex items-center justify-center gap-1 w-full py-0.5 rounded-full bg-[#F0F9FF] text-[#0369A1] font-label-mono-sm text-caption font-semibold"><span class="material-symbols-outlined text-[13px]">ac_unit</span>Ice</span></div><span class="font-body-sm text-body-sm text-[#4B5563]">Brīvības iela · 56.9531° N, 24.1162° E</span></div><div class="flex items-center gap-3 shrink-0 ml-2 font-label-mono-sm text-label-mono-sm text-[#6B7280]"><span>14:31:54</span><span class="text-[#9CA3AF]">00:18</span></div></div><div class="flex items-center justify-between py-2"><div class="flex items-center gap-3 min-w-0"><div class="w-20 shrink-0"><span class="inline-flex items-center justify-center gap-1 w-full py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E] font-label-mono-sm text-caption font-semibold"><span class="material-symbols-outlined text-[13px]">grain</span>Salted</span></div><span class="font-body-sm text-body-sm text-[#4B5563]">Elizabetes iela · 56.9542° N, 24.1118° E</span></div><div class="flex items-center gap-3 shrink-0 ml-2 font-label-mono-sm text-label-mono-sm text-[#6B7280]"><span>14:28:10</span><span class="text-[#9CA3AF]">01:42</span></div></div><div class="flex items-center justify-between py-2"><div class="flex items-center gap-3 min-w-0"><div class="w-20 shrink-0"><span class="inline-flex items-center justify-center gap-1 w-full py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] font-label-mono-sm text-caption font-semibold"><span class="material-symbols-outlined text-[13px]">water_drop</span>Wet</span></div><span class="font-body-sm text-body-sm text-[#4B5563]">Kalpaka bulvāris · 56.9520° N, 24.1095° E</span></div><div class="flex items-center gap-3 shrink-0 ml-2 font-label-mono-sm text-label-mono-sm text-[#6B7280]"><span>14:22:45</span><span class="text-[#9CA3AF]">03:15</span></div></div><div class="flex items-center justify-between py-2"><div class="flex items-center gap-3 min-w-0"><div class="w-20 shrink-0"><span class="inline-flex items-center justify-center gap-1 w-full py-0.5 rounded-full bg-[#F5F3FF] text-[#6D28D9] font-label-mono-sm text-caption font-semibold"><span class="material-symbols-outlined text-[13px]">weather_snowy</span>Snow</span></div><span class="font-body-sm text-body-sm text-[#4B5563]">Kronvalda parks · 56.9555° N, 24.1070° E</span></div><div class="flex items-center gap-3 shrink-0 ml-2 font-label-mono-sm text-label-mono-sm text-[#6B7280]"><span>14:15:30</span><span class="text-[#9CA3AF]">00:54</span></div></div><div class="flex items-center justify-between py-2"><div class="flex items-center gap-3 min-w-0"><div class="w-20 shrink-0"><span class="inline-flex items-center justify-center gap-1 w-full py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E] font-label-mono-sm text-caption font-semibold"><span class="material-symbols-outlined text-[13px]">grain</span>Salted</span></div><span class="font-body-sm text-body-sm text-[#4B5563]">Krišjāņa Valdemāra iela 24 · 56.9512° N, 24.1130° E</span></div><div class="flex items-center gap-3 shrink-0 ml-2 font-label-mono-sm text-label-mono-sm text-[#6B7280]"><span>14:08:12</span><span class="text-[#9CA3AF]">02:08</span></div></div></div><div class="flex justify-end pt-1.5"><a class="font-headline-sm text-caption text-[#2563EB] hover:underline font-medium" href="#">View all records</a></div></div></div>
+<!-- Right: Camera -->
+<div class="col-span-6 h-[300px] bg-[#FFFFFF] rounded-lg p-4 flex flex-col justify-between shadow-sm" style="border: 1px solid #E1E5EA;">
+<h2 class="font-headline-md text-headline-md font-semibold text-[#111827] mb-2">Camera</h2>
+<div class="relative w-full h-[190px] rounded overflow-hidden bg-[#1F2937]">
+<!-- Realistic texture of cold wet pavement and sidewalk with slush and road deicer sheen -->
+<img class="w-full h-full object-cover" data-alt="Close-up forward facing view from autonomous municipal robot inspecting cold asphalt sidewalk with damp patches, granulated white road salt residue, light slush melt, overcast diffuse daylight, sharp textures, high fidelity inspection camera stream" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_7LATwXVY5POcFwf9YQk4K_JRceMmfLXVA_mm_uVsn-m7Kn0lEcD5iR9et7ujYBPEk32MtxvmowNn09YzXAJBcZivwfWcYXfBS5LOt20ujpJNuLkrzp4BsApQhJji_xfaBWP5kIjO2851ZRsC_Jn3hrXj9zu7zdRm2_j1SntIAVb8PKzdrz4v9Xj4CRuz8ZMtKvqXsPUkLIwYDkOHaunF-fsu8-ngKIqH97AZPQ"/>
+<!-- Overlay metadata chips -->
+<div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/75 backdrop-blur-xs font-label-mono-sm text-caption text-[#FFFFFF]">
+          14:32:08.412
+        </div>
+<div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/75 backdrop-blur-xs font-label-mono-sm text-caption text-[#FFFFFF]">
+          frame 5208
+        </div>
+</div>
+<div class="font-label-mono-sm text-caption text-[#6B7280] mt-2">
+        Nearest record: seq 1042 · +23 ms
+      </div>
+</div>
+</section>
+</div></main></div><footer class="fixed bottom-0 left-0 right-0 h-8 bg-surface-container-low border-t border-outline-variant/30 z-50 flex items-center justify-between px-space-lg select-none"><div class="flex items-center gap-space-md font-label-mono-sm text-label-mono-sm text-on-surface-variant"><span>schema rh26 v1</span><span class="text-outline-variant">·</span><span>115200 baud</span><span class="text-outline-variant">·</span><span>5 Hz</span><span class="text-outline-variant">·</span><span>last seq 1042</span><span class="text-outline-variant">·</span><span>camera latency 28 ms</span></div><div class="flex items-center gap-space-sm font-label-mono-sm text-label-mono-sm text-outline"><span>CONSOLE ACTIVE</span><div class="w-1.5 h-1.5 rounded-full bg-secondary"></div></div></footer>
+<script>
+// Interactive Crosshair & Tooltip handler for Telemetry Line Charts
+document.addEventListener("DOMContentLoaded", function () {
+  function parsePoints(pointsStr) {
+    return pointsStr.trim().split(/\s+/).map(p => {
+      const parts = p.split(',');
+      return { x: parseFloat(parts[0]), y: parseFloat(parts[1]) };
+    });
+  }
+
+  function interpolateY(points, x) {
+    if (!points || points.length === 0) return 0;
+    if (x <= points[0].x) return points[0].y;
+    if (x >= points[points.length - 1].x) return points[points.length - 1].y;
+    for (let i = 0; i < points.length - 1; i++) {
+      if (x >= points[i].x && x <= points[i + 1].x) {
+        const span = points[i + 1].x - points[i].x;
+        if (span === 0) return points[i].y;
+        const ratio = (x - points[i].x) / span;
+        return points[i].y + ratio * (points[i + 1].y - points[i].y);
+      }
+    }
+    return points[0].y;
+  }
+
+  const chartCards = document.querySelectorAll('[data-chart-type]');
+
+  chartCards.forEach(card => {
+    const chartType = card.getAttribute('data-chart-type');
+    const hoverArea = card.querySelector('.chart-hover-area');
+    const svg = hoverArea.querySelector('svg');
+    const crosshair = svg.querySelector('.crosshair-line');
+    const tooltip = hoverArea.querySelector('.chart-tooltip');
+    const polylines = Array.from(svg.querySelectorAll('polyline'));
+
+    const parsedPolylines = polylines.map(pl => parsePoints(pl.getAttribute('points')));
+
+    function onMouseMove(e) {
+      const rect = hoverArea.getBoundingClientRect();
+      let clientX = e.clientX - rect.left;
+      clientX = Math.max(0, Math.min(clientX, rect.width));
+
+      const svgX = (clientX / rect.width) * 180;
+      const progress = clientX / rect.width; // 0 to 1
+      const secondsAgo = ((1 - progress) * 60).toFixed(1);
+      const timeOffsetStr = secondsAgo <= 0.1 ? 'now' : `-${secondsAgo} s`;
+
+      // Update vertical crosshair
+      crosshair.setAttribute('x1', svgX);
+      crosshair.setAttribute('x2', svgX);
+      crosshair.classList.remove('opacity-0');
+
+      let tooltipHtml = `<div class="text-[#94A3B8] border-b border-slate-700/60 pb-1 mb-1 flex items-center justify-between gap-3"><span>Time: <strong class="text-white">${timeOffsetStr}</strong></span><span class="text-[10px] text-slate-400">14:32:${(8 - Math.floor(secondsAgo)).toString().padStart(2, '0')}</span></div>`;
+
+      if (chartType === 'impedance') {
+        const dot = svg.querySelector('.crosshair-dot');
+        const yVal = interpolateY(parsedPolylines[0], svgX);
+        dot.setAttribute('cx', svgX);
+        dot.setAttribute('cy', yVal);
+        dot.classList.remove('opacity-0');
+
+        // Y range: 0.0V (y=96) to 0.8V (y=0) -> V = (96 - yVal) / 96 * 0.8
+        const evaluatedV = Math.max(0, ((96 - yVal) / 96) * 0.8).toFixed(3);
+        tooltipHtml += `<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#1E293B] border border-white/60"></span><span>Impedance: <strong class="text-white">${evaluatedV} V</strong></span></div>`;
+
+      } else if (chartType === 'optical') {
+        const dotA = svg.querySelector('.crosshair-dot-a');
+        const dotB = svg.querySelector('.crosshair-dot-b');
+        const dotDark = svg.querySelector('.crosshair-dot-dark');
+
+        const yA = interpolateY(parsedPolylines[0], svgX);
+        const yB = interpolateY(parsedPolylines[1], svgX);
+        const yDark = interpolateY(parsedPolylines[2], svgX);
+
+        dotA.setAttribute('cx', svgX);
+        dotA.setAttribute('cy', yA);
+        dotA.classList.remove('opacity-0');
+
+        dotB.setAttribute('cx', svgX);
+        dotB.setAttribute('cy', yB);
+        dotB.classList.remove('opacity-0');
+
+        dotDark.setAttribute('cx', svgX);
+        dotDark.setAttribute('cy', yDark);
+        dotDark.classList.remove('opacity-0');
+
+        // Y range: 0.0 (96) to 2.0 (0) -> val = (96 - y) / 96 * 2.0
+        const valA = (((96 - yA) / 96) * 2.0).toFixed(2);
+        const valB = (((96 - yB) / 96) * 2.0).toFixed(2);
+        const valDark = (((96 - yDark) / 96) * 2.0).toFixed(2);
+        const ratio = (valB > 0 ? (valA / valB) : 1.5).toFixed(2);
+
+        tooltipHtml += `
+          <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#1E293B] border border-white/60"></span><span>940nm: <strong class="text-white">${valA}</strong></span></div>
+          <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#F59E0B]"></span><span>660nm: <strong class="text-white">${valB}</strong></span></div>
+          <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#94A3B8]"></span><span>Dark: <strong class="text-white">${valDark}</strong> (R: ${ratio})</span></div>
+        `;
+
+      } else if (chartType === 'temperature') {
+        const dot = svg.querySelector('.crosshair-dot');
+        const yVal = interpolateY(parsedPolylines[0], svgX);
+        dot.setAttribute('cx', svgX);
+        dot.setAttribute('cy', yVal);
+        dot.classList.remove('opacity-0');
+
+        // Y range: 0 °C (y=0), -2 °C (y=48), -4 °C (y=96) -> Temp = -(yVal / 48) * 2
+        const evaluatedTemp = (- (yVal / 48) * 2).toFixed(2);
+        tooltipHtml += `<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0051d5] border border-white/60"></span><span>Temp: <strong class="text-white">${evaluatedTemp} °C</strong></span></div>`;
+
+      } else if (chartType === 'acceleration') {
+        const dotZ = svg.querySelector('.crosshair-dot-z');
+        const dotX = svg.querySelector('.crosshair-dot-x');
+        const dotY = svg.querySelector('.crosshair-dot-y');
+
+        const yZ = interpolateY(parsedPolylines[0], svgX);
+        const yX = interpolateY(parsedPolylines[1], svgX);
+        const yY = interpolateY(parsedPolylines[2], svgX);
+
+        dotZ.setAttribute('cx', svgX);
+        dotZ.setAttribute('cy', yZ);
+        dotZ.classList.remove('opacity-0');
+
+        dotX.setAttribute('cx', svgX);
+        dotX.setAttribute('cy', yX);
+        dotX.classList.remove('opacity-0');
+
+        dotY.setAttribute('cx', svgX);
+        dotY.setAttribute('cy', yY);
+        dotY.classList.remove('opacity-0');
+
+        // Acceleration scale: y=0 is 1.2g, y=48 is 0.5g, y=96 is -0.2g -> g = 1.2 - (y/96)*1.4
+        const valZ = (1.2 - (yZ / 96) * 1.4).toFixed(2);
+        const valX = (1.2 - (yX / 96) * 1.4).toFixed(2);
+        const valY = (1.2 - (yY / 96) * 1.4).toFixed(2);
+
+        tooltipHtml += `
+          <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#F59E0B]"></span><span>x: <strong class="text-white">${valX} g</strong></span></div>
+          <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#94A3B8]"></span><span>y: <strong class="text-white">${valY} g</strong></span></div>
+          <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#1E293B] border border-white/60"></span><span>z: <strong class="text-white">${valZ} g</strong></span></div>
+        `;
+      }
+
+      tooltip.innerHTML = tooltipHtml;
+
+      // Adjust tooltip position to stay nicely within bounds
+      let tooltipX = clientX;
+      if (tooltipX < 45) tooltipX = 45;
+      if (tooltipX > rect.width - 45) tooltipX = rect.width - 45;
+      tooltip.style.left = `${tooltipX}px`;
+      tooltip.classList.remove('opacity-0');
+    }
+
+    function onMouseLeave() {
+      crosshair.classList.add('opacity-0');
+      tooltip.classList.add('opacity-0');
+      const dots = svg.querySelectorAll('circle');
+      dots.forEach(d => d.classList.add('opacity-0'));
+    }
+
+    hoverArea.addEventListener('mousemove', onMouseMove);
+    hoverArea.addEventListener('mouseleave', onMouseLeave);
+  });
+});
+</script>
+</body></html>
