@@ -1,0 +1,8 @@
+.git
+.DS_Store
+**/.DS_Store
+config/local.php
+bridge
+**/__pycache__
+*.env
+.env*
